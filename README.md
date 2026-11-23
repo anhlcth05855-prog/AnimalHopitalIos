@@ -1,93 +1,93 @@
-# Animal hopital ios
+# Animal Hospital — Baby Games (iOS / Swift)
 
+Dự án mô phỏng **Bệnh Viện Động Vật — Trò Chơi Trẻ Em Mầm Non (2–5 tuổi)** xây dựng bằng **Swift & SwiftUI** cho iOS / iPadOS, tối ưu hóa cho trải nghiệm cảm ứng trực quan, vận động tinh (fine motor skills) và chơi hoàn toàn **ngoại tuyến (offline)**.
 
+Tham chiếu từ ứng dụng: [Trò Chơi Bệnh Viện Động Vật](https://apps.apple.com/us/app/tr%C3%B2-ch%C6%A1i-b%E1%BB%87nh-vi%E1%BB%87n-%C4%91%E1%BB%99ng-v%E1%BA%ADt-2/id1670385689?l=vi)
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 🏗️ Cấu Trúc Dự Án (Project Architecture)
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/diziic/animal-hopital-ios.git
-git branch -M main
-git push -uf origin main
+AnimalHospital/
+├── AnimalHospitalApp.swift                  # Entry point ứng dụng SwiftUI
+├── ContentView.swift                        # Bộ điều phối màn hình (Navigation State Machine)
+│
+├── Models/
+│   ├── Animal.swift                         # Dữ liệu loài thú: Hổ, Khỉ, Hà mã, Cừu, Sư tử
+│   ├── TreatmentTool.swift                  # Danh mục dụng cụ y tế (Kéo, Nhíp, Xịt, Kem, Băng)
+│   └── WoundItem.swift                      # Phân loại vết thương & công việc dọn chuồng
+│
+├── ViewModels/
+│   ├── HospitalViewModel.swift              # Quản lý danh sách bệnh nhân & tiến trình sao thưởng
+│   ├── TreatmentEngine.swift                # Bộ máy xử lý chạm, kéo thả dụng cụ y tế & diệt khuẩn
+│   └── PaddockCleanEngine.swift             # Bộ máy xử lý vệ sinh chuồng trại & cho thú cưng ăn
+│
+├── Views/
+│   ├── MainMenuView.swift                   # Màn hình sảnh bệnh viện chọn thú cưng
+│   ├── TreatmentRoomView.swift              # Phòng khám bác sĩ thú y (Veterinarian Simulator)
+│   ├── PaddockCareView.swift                # Chuồng trại chăm sóc & làm sạch (Care & Clean)
+│   ├── NatureReleaseView.swift              # Hoạt cảnh thả động vật khỏe mạnh về thiên nhiên
+│   │
+│   └── Components/
+│       ├── AnimalCharacterView.swift        # Hiển thị nhân vật thú cưng với biểu cảm & vết thương
+│       ├── DraggableToolItem.swift          # Nút dụng cụ to bản tối ưu cho thao tác kéo thả
+│       ├── GermLaserOverlay.swift           # Minigame kính lúp diệt vi khuẩn cho bé
+│       ├── ConfettiCelebrationView.swift    # Hiệu ứng sao vàng & pháo hoa chúc mừng
+│       └── AudioToggleButton.swift          # Nút bật/tắt âm thanh nhanh
+│
+└── Services/
+    ├── AudioManager.swift                   # Phát âm thanh động vật, dụng cụ, ăn nhai, cổ vũ
+    └── HapticFeedbackManager.swift          # Rung phản hồi xúc giác (Haptic Touch) khi thao tác
 ```
 
-## Integrate with your tools
+---
 
-* [Set up project integrations](https://gitlab.com/diziic/animal-hopital-ios/-/settings/integrations)
+## 🌟 Chi Tiết 4 Tính Năng Cốt Lõi
 
-## Collaborate with your team
+### 1. Nhập vai bác sĩ thú y (Veterinarian Simulator)
+- **Động vật đa dạng:** Hổ (`Tiger`), Khỉ (`Monkey`), Hà mã (`Hippo`), Cừu (`Sheep`), Sư tử (`Lion`).
+- **Quy trình chữa bệnh mô phỏng từng bước:**
+  - ✂️ **Kéo cắt (Scissors):** Giải cứu động vật bị mắc bẫy dây leo rừng.
+  - 🥢 **Nhíp gắp (Tweezers):** Gắp các gai nhọn, dằm cây găm trên cơ thể.
+  - 🧴 **Xịt sát khuẩn (Antiseptic Spray) & 🔍 Kính lúp diệt khuẩn (Germ Magnifier):** Mở giao diện phóng to để bé chạm tay tiêu diệt các vi khuẩn vi trùng ngộ nghĩnh.
+  - 🩹 **Kem thuốc mỡ (Ointment):** Bôi thoa xoa dịu vết rách sưng đỏ.
+  - ❤️🩹 **Băng cá nhân (Bandage):** Dán bảo vệ vết thương đã lành.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### 2. Tương tác và làm sạch chuồng trại (Care & Clean)
+- **Cho ăn theo khẩu vị yêu thích:**
+  - Bé Hổ & Sư Tử: Thịt tươi / Đùi thịt nướng 🥩 🍖
+  - Bé Khỉ: Chuối vàng ngọt 🍌
+  - Bé Hà Mã: Dưa hấu mọng nước 🍉
+  - Bé Cừu: Cỏ xanh mát 🌿
+  - Có hiệu ứng nhai nhồm nhoàm cùng âm thanh vui nhộn ("Munch munch") và tim bay biểu thị sự hạnh phúc.
+- **Dọn dẹp chuồng trại:**
+  - 🚿 **Vòi xịt nước (Water hose):** Xịt sạch các vũng bùn bẩn trên sân cỏ.
+  - 🧽 **Bọt biển (Sponge):** Chà sạch các vết ố vàng trên hàng rào.
+  - 🧹 **Chổi quét (Broom):** Quét gom lá rụng và rác thải vào thùng.
+- **Trở về tự nhiên (Return to Nature):** Sau khi hoàn thành, thú cưng nhảy múa vui vẻ trở về khu rừng/savanna tự nhiên và tặng thưởng 3 sao cho bé.
 
-## Test and Deploy
+### 3. Phát triển kỹ năng vận động tinh (Fine Motor Skills)
+- Kích thước các nút và dụng cụ đạt chuẩn > 70pt, vừa vặn ngón tay của trẻ nhỏ 2–3 tuổi.
+- Tương tác **Chạm - Kéo - Thả (Tap & Drag)** với lực hút nam châm (snap-to-target) nhẹ nhàng khi lại gần vết thương.
+- Gợi ý thông minh (Visual pulse hint): Khi trẻ dừng lại vài giây, dụng cụ cần thiết tiếp theo sẽ phát sáng nhẹ nhàng hướng dẫn bé.
+- Phản hồi đa giác quan: Kết hợp hình ảnh chuyển động, âm thanh hiệu ứng (SFX) và rung nhẹ (Haptic feedback).
 
-Use the built-in continuous integration in GitLab.
+### 4. Giao diện thân thiện và chơi ngoại tuyến (100% Offline)
+- Hoạt động mượt mà không cần kết nối mạng Internet hay 4G/WiFi.
+- Không yêu cầu tạo tài khoản hay đăng nhập.
+- Thiết kế màu sắc tươi sáng, gam pastel dịu mắt bảo vệ thị lực trẻ nhỏ.
+- Biểu tượng trực quan hóa (iconic design), trẻ chưa biết đọc chữ vẫn có thể tự hiểu và chơi một cách tự nhiên.
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+---
 
-***
+## 🚀 Hướng Dẫn Chạy Dự Án Trong Xcode
 
-# Editing this README
+1. Mở thư mục dự án trong Xcode:
+   ```bash
+   open Package.swift
+   # hoặc tạo một Xcode Project iOS App mới và kéo thư mục AnimalHospital vào.
+   ```
+2. Chọn máy ảo chạy mô phỏng: **iPad (10th generation)** hoặc bất kỳ máy **iPhone 13 / 14 / 15 / 16** nào.
+3. Nhấn **Run (Cmd + R)** để khởi động và trải nghiệm.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
