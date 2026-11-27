@@ -39,9 +39,16 @@ struct PaddockCareView: View {
                     Button(action: {
                         viewModel.backToHome()
                     }) {
-                        Image(systemName: "arrow.backward.circle.fill")
-                            .font(.system(size: 38))
-                            .foregroundColor(Color(hex: "#37474F"))
+                        ZStack {
+                            Circle()
+                                .fill(Color.white)
+                                .frame(width: 38, height: 38)
+                                .shadow(color: Color.black.opacity(0.08), radius: 3, y: 1)
+                            
+                            Image(systemName: "arrow.uturn.backward")
+                                .font(.system(size: 16, weight: .bold))
+                                .foregroundColor(Color(hex: "#FF7043"))
+                        }
                     }
                     
                     Text("Chăm Sóc: \(patient.type.displayName) 🏡")
