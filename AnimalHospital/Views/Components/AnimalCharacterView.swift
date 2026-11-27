@@ -35,7 +35,8 @@ struct AnimalCharacterView: View {
                 .frame(width: 250, height: 250)
                 
                 // Render Active Wounds directly on character body
-                ForEach(Array(wounds.enumerated()), id: \.element.id) { index, wound in
+                ForEach(0..<wounds.count, id: \.self) { index in
+                    let wound = wounds[index]
                     if !wound.isResolved {
                         Button(action: {
                             onTapWound?(index)
