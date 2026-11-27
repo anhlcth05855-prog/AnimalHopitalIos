@@ -2,7 +2,7 @@
 //  TreatmentRoomView.swift
 //  AnimalHospital
 //
-//  Matching ref_clinic_landscape.jpg pixel-perfectly
+//  Redesigned to match the reference app (Landscape with Bottom Tool Dock)
 //
 
 import SwiftUI
@@ -22,40 +22,63 @@ struct TreatmentRoomView: View {
     
     var body: some View {
         ZStack {
-            // Soft pleasant clinic room background (matching reference)
-            Color(hex: "#E1F5FE")
-                .ignoresSafeArea()
+            // Soft Pastel Clinic Background
+            LinearGradient(
+                colors: [
+                    Color(hex: "#E0F2F1"),
+                    Color(hex: "#E1F5FE")
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .ignoresSafeArea()
             
             VStack(spacing: 8) {
-                // Top Header Bar (Matching ref_clinic_landscape.jpg)
+                // MARK: - Top Navigation Bar (Matching Image 3)
                 HStack(spacing: 12) {
-                    // Back Button in soft white circle
+                    // Back Button
                     Button(action: {
                         viewModel.backToHome()
                     }) {
                         ZStack {
                             Circle()
                                 .fill(Color.white)
-                                .frame(width: 38, height: 38)
-                                .shadow(color: Color.black.opacity(0.08), radius: 3, y: 1)
+                                .frame(width: 42, height: 42)
+                                .shadow(color: Color.black.opacity(0.08), radius: 3, y: 2)
                             
-                            Image(systemName: "arrow.uturn.backward")
-                                .font(.system(size: 16, weight: .bold))
-                                .foregroundColor(Color(hex: "#FF7043"))
+                            Image(systemName: "arrow.backward")
+                                .font(.system(size: 18, weight: .bold))
+                                .foregroundColor(Color(hex: "#37474F"))
                         }
                     }
                     
-                    // Patient Clinic Title
+                    // Grid Menu Button (Matching Image 3)
+                    Button(action: {
+                        viewModel.backToHome()
+                    }) {
+                        ZStack {
+                            Circle()
+                                .fill(Color.white)
+                                .frame(width: 42, height: 42)
+                                .shadow(color: Color.black.opacity(0.08), radius: 3, y: 2)
+                            
+                            Image(systemName: "square.grid.2x2.fill")
+                                .font(.system(size: 16))
+                                .foregroundColor(Color(hex: "#78909C"))
+                        }
+                    }
+                    
+                    // Patient Title
                     Text("Khám Bệnh: \(patient.type.displayName) 🩺")
                         .font(.system(size: 19, weight: .bold, design: .rounded))
                         .foregroundColor(Color(hex: "#263238"))
                     
                     Spacer()
                     
-                    // Health Progress Capsule (matching reference)
+                    // Health Progress Meter (Fixed width, clean layout without greedy GeometryReader)
                     HStack(spacing: 8) {
-                        Text("❤️ Sức Khỏe")
-                            .font(.system(size: 13, weight: .bold, design: .rounded))
+                        Text("❤️ Sức Khỏe:")
+                            .font(.system(size: 14, weight: .bold, design: .rounded))
                             .foregroundColor(Color(hex: "#E53935"))
                         
                         let total = Double(engine.patient.wounds.count)
@@ -64,135 +87,146 @@ struct TreatmentRoomView: View {
                         
                         ZStack(alignment: .leading) {
                             Capsule()
-                                .fill(Color(hex: "#ECEFF1"))
-                                .frame(width: 120, height: 10)
+                                .fill(Color(hex: "#CFD8DC"))
+                                .frame(width: 140, height: 12)
                             
                             Capsule()
                                 .fill(Color(hex: "#4CAF50"))
-                                .frame(width: max(10, 120 * ratio), height: 10)
-                                .animation(.spring(response: 0.35, dampingFraction: 0.7), value: ratio)
+                                .frame(width: max(12, 140 * ratio), height: 12)
+                                .animation(.spring(response: 0.4, dampingFraction: 0.7), value: ratio)
                         }
                     }
                     .padding(.horizontal, 14)
-                    .padding(.vertical, 6)
-                    .background(Capsule().fill(Color.white))
-                    .shadow(color: Color.black.opacity(0.05), radius: 3)
+                    .padding(.vertical, 7)
+                    .background(
+                        Capsule()
+                            .fill(Color.white)
+                            .shadow(color: Color.black.opacity(0.06), radius: 4, y: 2)
+                    )
                     
-                    // Star Counter Pill
-                    HStack(spacing: 4) {
+                    // Star Counter
+                    HStack(spacing: 5) {
                         Text("⭐")
-                            .font(.system(size: 15))
+                            .font(.system(size: 16))
                         Text("\(viewModel.starsCount)")
-                            .font(.system(size: 14, weight: .bold, design: .rounded))
-                            .foregroundColor(Color(hex: "#F57C00"))
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.orange)
                     }
                     .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(Capsule().fill(Color.white))
-                    .shadow(color: Color.black.opacity(0.05), radius: 3)
+                    .padding(.vertical, 7)
+                    .background(
+                        Capsule()
+                            .fill(Color.white)
+                            .shadow(color: Color.black.opacity(0.06), radius: 4, y: 2)
+                    )
                     
+                    // Sound Toggle Button
                     AudioToggleButton()
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 8)
+                .padding(.horizontal, 24)
+                .padding(.top, 6)
                 
-                // Main Clinic Stage: Large Bed Card + Right Tool Tray
-                HStack(spacing: 12) {
-                    // Center Stage: Clinic Bed Platform (Matching ref_clinic_landscape.jpg)
-                    ZStack(alignment: .topLeading) {
-                        // Large White Hospital Bed Card
-                        RoundedRectangle(cornerRadius: 24)
-                            .fill(Color.white)
-                            .shadow(color: Color.black.opacity(0.07), radius: 8, x: 0, y: 3)
-                        
-                        // Grid Icon in top-left corner of the bed card
-                        Image(systemName: "square.grid.2x2")
-                            .font(.system(size: 20, weight: .medium))
-                            .foregroundColor(Color(hex: "#CFD8DC"))
-                            .padding(14)
-                        
-                        // Centered Animal with Wounds
-                        ZStack {
-                            AnimalCharacterView(
-                                animalType: engine.patient.type,
-                                isSad: !engine.allWoundsResolved,
-                                isCelebrating: engine.allWoundsResolved,
-                                wounds: engine.patient.wounds,
-                                onTapWound: { idx in
-                                    engine.handleWoundTapped(index: idx)
-                                }
-                            )
-                            .background(
-                                GeometryReader { proxy in
-                                    Color.clear
-                                        .onAppear {
-                                            animalFrame = proxy.frame(in: .global)
-                                        }
-                                        .onChange(of: proxy.frame(in: .global)) { newFrame in
-                                            animalFrame = newFrame
-                                        }
-                                }
-                            )
-                            
-                            // Sparkles reward effect
-                            if engine.showSparkles {
-                                Text("✨")
-                                    .font(.system(size: 46))
-                                    .position(x: 160, y: 120)
-                                    .transition(.scale)
-                            }
-                        }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                // MARK: - Toddler Guide Hint Banner
+                if let toolHint = engine.guideHintTool {
+                    HStack(spacing: 6) {
+                        Text("💡")
+                            .font(.system(size: 14))
+                        Text(toolHint.hintText)
+                            .font(.system(size: 13, weight: .bold, design: .rounded))
+                            .foregroundColor(Color(hex: "#1A237E"))
                     }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    
-                    // Right Medical Tool Tray (Matching ref_clinic_landscape.jpg)
-                    ZStack(alignment: .top) {
-                        RoundedRectangle(cornerRadius: 24)
-                            .fill(Color.white.opacity(0.92))
-                            .shadow(color: Color.black.opacity(0.06), radius: 6, x: 0, y: 3)
-                        
-                        VStack(spacing: 6) {
-                            Text("Túi Bác Sĩ 🩺")
-                                .font(.system(size: 13, weight: .bold, design: .rounded))
-                                .foregroundColor(Color(hex: "#455A64"))
-                                .padding(.top, 10)
-                            
-                            // 5 Medical Tools nicely spaced without clipping
-                            VStack(spacing: 8) {
-                                ForEach(ToolType.allCases) { tool in
-                                    ClinicToolSlot(
-                                        tool: tool,
-                                        isSelected: engine.activeTool == tool,
-                                        isRecommended: engine.guideHintTool == tool,
-                                        isBeingDragged: engine.draggingTool == tool,
-                                        onDragChanged: { location in
-                                            engine.handleToolDrag(
-                                                tool: tool,
-                                                location: location,
-                                                animalFrame: animalFrame
-                                            )
-                                        },
-                                        onDragEnded: {
-                                            engine.handleToolDragEnded()
-                                        },
-                                        onTap: {
-                                            engine.selectTool(tool)
-                                        }
-                                    )
-                                }
-                            }
-                            .padding(.top, 4)
-                            .padding(.bottom, 8)
-                        }
-                    }
-                    .frame(width: 95)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 4)
+                    .background(
+                        Capsule()
+                            .fill(Color.yellow.opacity(0.35))
+                    )
+                    .transition(.opacity)
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 12)
+                
+                // MARK: - Center Patient Bed (Matching Image 3)
+                ZStack {
+                    // White Hospital Bed Card
+                    RoundedRectangle(cornerRadius: 24)
+                        .fill(Color.white)
+                        .shadow(color: Color.black.opacity(0.08), radius: 10, y: 4)
+                    
+                    // Procedural Animal Character with Interactive Wounds
+                    AnimalCharacterView(
+                        animalType: engine.patient.type,
+                        isSad: !engine.allWoundsResolved,
+                        isCelebrating: engine.allWoundsResolved,
+                        wounds: engine.patient.wounds,
+                        onTapWound: { idx in
+                            engine.handleWoundTapped(index: idx)
+                        }
+                    )
+                    .frame(width: 250, height: 250)
+                    .background(
+                        GeometryReader { proxy in
+                            Color.clear
+                                .onAppear {
+                                    animalFrame = proxy.frame(in: .global)
+                                }
+                                .onChange(of: proxy.frame(in: .global)) { newFrame in
+                                    animalFrame = newFrame
+                                }
+                        }
+                    )
+                    
+                    // Sparkles effect upon curing
+                    if engine.showSparkles {
+                        Text("✨")
+                            .font(.system(size: 48))
+                            .offset(x: 30, y: -40)
+                            .transition(.scale)
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(.horizontal, 24)
+                
+                // MARK: - Bottom Tool Dock: Túi Bác Sĩ (Matching Image 3)
+                HStack(spacing: 16) {
+                    Text("Túi Bác Sĩ 🩺")
+                        .font(.system(size: 13, weight: .heavy, design: .rounded))
+                        .foregroundColor(Color(hex: "#455A64"))
+                        .padding(.leading, 8)
+                    
+                    // 5 Tools Laid Out Horizontally
+                    ForEach(ToolType.allCases) { tool in
+                        HorizontalToolItem(
+                            tool: tool,
+                            isSelected: engine.activeTool == tool,
+                            isRecommended: engine.guideHintTool == tool,
+                            isBeingDragged: engine.draggingTool == tool,
+                            onDragChanged: { loc in
+                                engine.handleToolDrag(
+                                    tool: tool,
+                                    location: loc,
+                                    animalFrame: animalFrame
+                                )
+                            },
+                            onDragEnded: {
+                                engine.handleToolDragEnded()
+                            },
+                            onTap: {
+                                engine.selectTool(tool)
+                            }
+                        )
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(
+                    RoundedRectangle(cornerRadius: 22)
+                        .fill(Color.white.opacity(0.96))
+                        .shadow(color: Color.black.opacity(0.09), radius: 8, y: 3)
+                )
+                .padding(.horizontal, 24)
+                .padding(.bottom, 8)
             }
             
-            // Pop-up Germ Minigame
+            // Pop-up Germ Squishing Minigame
             if engine.showGermPopup {
                 GermLaserOverlay(
                     germsLeft: engine.popupGermsCount,
@@ -205,7 +239,7 @@ struct TreatmentRoomView: View {
                 )
             }
             
-            // Next Button on 100% cure (Floating celebratory button)
+            // Big Next Arrow Button on 100% cure (Matching video)
             if engine.allWoundsResolved {
                 VStack {
                     Spacer()
@@ -213,27 +247,27 @@ struct TreatmentRoomView: View {
                         viewModel.completeTreatment(for: engine.patient)
                     }) {
                         HStack(spacing: 8) {
-                            Text("Bé Đã Khỏi Bệnh! Sang Chuồng Chăm Sóc 🏡")
+                            Text("Sang Chuồng Trại Chăm Sóc 🏡")
                             Text("➔")
                         }
-                        .font(.system(size: 16, weight: .heavy, design: .rounded))
+                        .font(.system(size: 17, weight: .heavy, design: .rounded))
                         .foregroundColor(.white)
-                        .padding(.horizontal, 26)
-                        .padding(.vertical, 12)
+                        .padding(.horizontal, 28)
+                        .padding(.vertical, 13)
                         .background(Capsule().fill(Color(hex: "#4CAF50")))
-                        .shadow(color: Color(hex: "#4CAF50").opacity(0.4), radius: 8, y: 4)
+                        .shadow(color: Color(hex: "#4CAF50").opacity(0.4), radius: 10, y: 5)
                     }
-                    .padding(.bottom, 20)
+                    .padding(.bottom, 22)
                     .transition(.scale.combined(with: .opacity))
                 }
             }
             
-            // Top-Level Floating Drag Overlay (Tracks finger with 100% visibility, never clipped!)
+            // Floating Tool Drag Overlay (Rendered at top ZStack layer, NEVER gets clipped!)
             if let tool = engine.draggingTool {
                 ZStack {
                     Circle()
                         .fill(Color.yellow.opacity(0.45))
-                        .frame(width: 90, height: 90)
+                        .frame(width: 88, height: 88)
                         .scaleEffect(1.2)
                     
                     Circle()
@@ -244,11 +278,11 @@ struct TreatmentRoomView: View {
                                 endPoint: .bottomTrailing
                             )
                         )
-                        .frame(width: 76, height: 76)
-                        .shadow(color: Color.black.opacity(0.35), radius: 10, y: 6)
+                        .frame(width: 74, height: 74)
+                        .shadow(color: Color.black.opacity(0.35), radius: 10, x: 0, y: 6)
                     
                     Text(tool.iconEmoji)
-                        .font(.system(size: 44))
+                        .font(.system(size: 40))
                 }
                 .position(x: engine.currentDragLocation.x, y: engine.currentDragLocation.y)
                 .allowsHitTesting(false)
@@ -258,8 +292,8 @@ struct TreatmentRoomView: View {
     }
 }
 
-// MARK: - Clinic Tool Slot (Matching ref_clinic_landscape.jpg)
-struct ClinicToolSlot: View {
+// MARK: - Horizontal Tool Item (Matching Image 3 bottom tray)
+struct HorizontalToolItem: View {
     let tool: ToolType
     let isSelected: Bool
     let isRecommended: Bool
@@ -268,62 +302,74 @@ struct ClinicToolSlot: View {
     let onDragEnded: () -> Void
     let onTap: () -> Void
     
-    @State private var pulse: Bool = false
+    @State private var pulseAnimation: Bool = false
     
     var body: some View {
-        ZStack {
-            // Pulse circle if recommended
-            if isRecommended {
+        VStack(spacing: 3) {
+            ZStack {
+                // Pulsing yellow halo if recommended
+                if isRecommended {
+                    Circle()
+                        .stroke(Color.yellow, lineWidth: 3.5)
+                        .frame(width: 58, height: 58)
+                        .scaleEffect(pulseAnimation ? 1.15 : 0.95)
+                        .opacity(pulseAnimation ? 0.9 : 0.4)
+                }
+                
+                // Active green ring if selected
+                if isSelected {
+                    Circle()
+                        .stroke(Color(hex: "#4CAF50"), lineWidth: 3)
+                        .frame(width: 56, height: 56)
+                }
+                
+                // Tool Circle
                 Circle()
-                    .stroke(Color.yellow, lineWidth: 3.5)
-                    .frame(width: 54, height: 54)
-                    .scaleEffect(pulse ? 1.15 : 0.95)
-                    .opacity(pulse ? 0.9 : 0.4)
+                    .fill(
+                        LinearGradient(
+                            colors: isSelected ? [Color(hex: "#E8F5E9"), Color(hex: "#C8E6C9")] : [Color.white, Color(hex: "#F5F5F5")],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 50, height: 50)
+                    .shadow(
+                        color: isSelected ? Color.green.opacity(0.3) : Color.black.opacity(0.08),
+                        radius: 4,
+                        y: 2
+                    )
+                    .scaleEffect(isSelected ? 1.08 : 1.0)
+                    .opacity(isBeingDragged ? 0.35 : 1.0)
+                
+                Text(tool.iconEmoji)
+                    .font(.system(size: 26))
+                    .scaleEffect(isSelected ? 1.1 : 1.0)
+                    .opacity(isBeingDragged ? 0.35 : 1.0)
             }
+            .gesture(
+                DragGesture(coordinateSpace: .global)
+                    .onChanged { value in
+                        onDragChanged(value.location)
+                    }
+                    .onEnded { _ in
+                        onDragEnded()
+                    }
+            )
+            .simultaneousGesture(
+                TapGesture().onEnded {
+                    onTap()
+                }
+            )
             
-            // Active selection ring
-            if isSelected {
-                Circle()
-                    .stroke(Color(hex: "#4CAF50"), lineWidth: 3)
-                    .frame(width: 52, height: 52)
-            }
-            
-            // Soft tool circular bubble
-            Circle()
-                .fill(
-                    isSelected
-                    ? LinearGradient(colors: [Color(hex: "#E8F5E9"), Color(hex: "#C8E6C9")], startPoint: .top, endPoint: .bottom)
-                    : LinearGradient(colors: [Color.white, Color(hex: "#F5F5F5")], startPoint: .top, endPoint: .bottom)
-                )
-                .frame(width: 46, height: 46)
-                .shadow(color: Color.black.opacity(0.08), radius: 2, y: 1)
-                .opacity(isBeingDragged ? 0.35 : 1.0)
-            
-            // Tool Icon
-            Text(tool.iconEmoji)
-                .font(.system(size: 26))
-                .opacity(isBeingDragged ? 0.35 : 1.0)
+            Text(tool.title)
+                .font(.system(size: 11, weight: .semibold, design: .rounded))
+                .foregroundColor(isSelected ? Color(hex: "#2E7D32") : Color(hex: "#37474F"))
+                .lineLimit(1)
         }
-        .frame(width: 56, height: 50)
-        // Drag gesture
-        .gesture(
-            DragGesture(coordinateSpace: .global)
-                .onChanged { value in
-                    onDragChanged(value.location)
-                }
-                .onEnded { _ in
-                    onDragEnded()
-                }
-        )
-        .simultaneousGesture(
-            TapGesture().onEnded {
-                onTap()
-            }
-        )
         .onAppear {
             if isRecommended {
-                withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) {
-                    pulse = true
+                withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) {
+                    pulseAnimation = true
                 }
             }
         }

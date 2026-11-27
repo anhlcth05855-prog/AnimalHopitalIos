@@ -21,11 +21,11 @@ struct PaddockCareView: View {
     
     var body: some View {
         ZStack {
-            // Outdoor Paddock Background (Sky 45% + Grass 55% matching video)
+            // Outdoor Paddock Background (Sky 40% + Grass 60%)
             VStack(spacing: 0) {
                 // Sky
                 Color(hex: "#B3E5FC")
-                    .frame(height: 150)
+                    .frame(height: 140)
                 
                 // Grass Meadow
                 Color(hex: "#81C784")
@@ -34,7 +34,7 @@ struct PaddockCareView: View {
             .ignoresSafeArea()
             
             VStack(spacing: 8) {
-                // Top Header (Back, Title, Clean Status, Feed Status, Sound)
+                // Top Header (Back, Grid Menu, Title, Status Badges, Sound)
                 HStack(spacing: 12) {
                     Button(action: {
                         viewModel.backToHome()
@@ -42,17 +42,32 @@ struct PaddockCareView: View {
                         ZStack {
                             Circle()
                                 .fill(Color.white)
-                                .frame(width: 38, height: 38)
-                                .shadow(color: Color.black.opacity(0.08), radius: 3, y: 1)
+                                .frame(width: 42, height: 42)
+                                .shadow(color: Color.black.opacity(0.08), radius: 3, y: 2)
                             
-                            Image(systemName: "arrow.uturn.backward")
-                                .font(.system(size: 16, weight: .bold))
-                                .foregroundColor(Color(hex: "#FF7043"))
+                            Image(systemName: "arrow.backward")
+                                .font(.system(size: 18, weight: .bold))
+                                .foregroundColor(Color(hex: "#37474F"))
+                        }
+                    }
+                    
+                    Button(action: {
+                        viewModel.backToHome()
+                    }) {
+                        ZStack {
+                            Circle()
+                                .fill(Color.white)
+                                .frame(width: 42, height: 42)
+                                .shadow(color: Color.black.opacity(0.08), radius: 3, y: 2)
+                            
+                            Image(systemName: "square.grid.2x2.fill")
+                                .font(.system(size: 16))
+                                .foregroundColor(Color(hex: "#78909C"))
                         }
                     }
                     
                     Text("Chăm Sóc: \(patient.type.displayName) 🏡")
-                        .font(.system(size: 20, weight: .bold, design: .rounded))
+                        .font(.system(size: 19, weight: .bold, design: .rounded))
                         .foregroundColor(Color(hex: "#263238"))
                     
                     Spacer()
@@ -77,8 +92,8 @@ struct PaddockCareView: View {
                     
                     AudioToggleButton()
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 8)
+                .padding(.horizontal, 24)
+                .padding(.top, 6)
                 
                 // Center Paddock Stage
                 HStack(spacing: 16) {
@@ -88,7 +103,7 @@ struct PaddockCareView: View {
                             ForEach(0..<8, id: \.self) { _ in
                                 Rectangle()
                                     .fill(Color(hex: "#8D6E63"))
-                                    .frame(width: 16, height: 80)
+                                    .frame(width: 16, height: 75)
                                     .cornerRadius(3)
                             }
                         }
@@ -130,7 +145,7 @@ struct PaddockCareView: View {
                             isChewing: animalEatingMunch,
                             isJumping: engine.isFullySatisfied
                         )
-                        .frame(width: 250, height: 250)
+                        .frame(width: 240, height: 240)
                         .offset(x: animalOffsetX)
                         
                         // Thought Bubble for Food (Matching video)
@@ -163,21 +178,21 @@ struct PaddockCareView: View {
                                     .font(.system(size: 11, weight: .bold, design: .rounded))
                                     .foregroundColor(Color(hex: "#37474F"))
                             }
-                            .frame(width: 90, height: 90)
+                            .frame(width: 86, height: 86)
                             .background(
                                 RoundedRectangle(cornerRadius: 20)
                                     .fill(Color.white.opacity(0.95))
                                     .shadow(color: Color.black.opacity(0.08), radius: 6)
                             )
                         }
-                        .padding(.trailing, 20)
+                        .padding(.trailing, 24)
                     }
                 }
                 
                 // Bottom Bar: 3 Food Plates (Matching video)
                 HStack(spacing: 16) {
                     Text("Bữa Ăn Ngon 🥣:")
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
+                        .font(.system(size: 13, weight: .bold, design: .rounded))
                         .foregroundColor(Color(hex: "#33691E"))
                     
                     // Plate 1: Correct Favorite Food
@@ -212,8 +227,9 @@ struct PaddockCareView: View {
                 .background(
                     RoundedRectangle(cornerRadius: 20)
                         .fill(Color(hex: "#F0F4C3").opacity(0.95))
+                        .shadow(color: Color.black.opacity(0.06), radius: 4)
                 )
-                .padding(.bottom, 12)
+                .padding(.bottom, 8)
             }
             
             // Victory Finish Button (Matching video)
@@ -224,14 +240,14 @@ struct PaddockCareView: View {
                         viewModel.completePaddockCare(for: patient)
                     }) {
                         Text("Thả Về Tự Nhiên & Khám Tiếp 🌿 🏠")
-                            .font(.system(size: 18, weight: .heavy, design: .rounded))
+                            .font(.system(size: 17, weight: .heavy, design: .rounded))
                             .foregroundColor(.white)
-                            .padding(.horizontal, 32)
-                            .padding(.vertical, 14)
+                            .padding(.horizontal, 30)
+                            .padding(.vertical, 13)
                             .background(Capsule().fill(Color(hex: "#4CAF50")))
                             .shadow(color: Color(hex: "#4CAF50").opacity(0.4), radius: 10, y: 5)
                     }
-                    .padding(.bottom, 24)
+                    .padding(.bottom, 22)
                     .transition(.scale.combined(with: .opacity))
                 }
             }
@@ -246,70 +262,71 @@ struct PaddockCareView: View {
     
     private func cleanNextMud() {
         if engine.trashPickedCount < 4 {
-            engine.sweepTrashItem(index: engine.trashPickedCount)
-            AudioManager.shared.playSound(.waterSplash)
-            HapticFeedbackManager.shared.lightImpact()
+            cleanMud(engine.trashPickedCount)
         }
     }
     
     private func feedAnimal(isCorrect: Bool) {
         if isCorrect {
-            animalEatingMunch = true
-            engine.feedBite()
-            AudioManager.shared.playSound(.munchEat)
-            HapticFeedbackManager.shared.mediumImpact()
+            engine.feedFood(correctFood: true)
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.5)) {
+                animalEatingMunch = true
+            }
+            AudioManager.shared.playSound(.cheerCelebration)
+            HapticFeedbackManager.shared.success()
             
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-                self.animalEatingMunch = false
-                if engine.isFullySatisfied {
-                    // Celebrate and run off to right
-                    withAnimation(.easeInOut(duration: 1.4)) {
-                        self.animalOffsetX = 600
-                    }
-                }
+                animalEatingMunch = false
             }
         } else {
-            HapticFeedbackManager.shared.warning()
             AudioManager.shared.playSound(.tap)
+            HapticFeedbackManager.shared.selection()
+            withAnimation(.easeInOut(duration: 0.1).repeatCount(4, autoreverses: true)) {
+                animalOffsetX = 12
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                animalOffsetX = 0
+            }
         }
     }
 }
 
-// Food Plate Component
+// MARK: - Food Plate Component
 struct FoodPlateView: View {
     let emoji: String
     let name: String
     let isCorrect: Bool
     let onTap: () -> Void
     
-    @State private var shake: Bool = false
+    @State private var isBouncing: Bool = false
     
     var body: some View {
         Button(action: {
-            if !isCorrect {
-                withAnimation(.easeInOut(duration: 0.1).repeatCount(4, autoreverses: true)) {
-                    shake = true
-                }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                    shake = false
-                }
+            withAnimation(.spring(response: 0.25, dampingFraction: 0.5)) {
+                isBouncing = true
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                isBouncing = false
             }
             onTap()
         }) {
-            VStack(spacing: 3) {
+            HStack(spacing: 6) {
                 Text(emoji)
-                    .font(.system(size: 28))
+                    .font(.system(size: 26))
+                    .scaleEffect(isBouncing ? 1.25 : 1.0)
+                
                 Text(name)
-                    .font(.system(size: 11, weight: .bold, design: .rounded))
-                    .foregroundColor(Color(hex: "#37474F"))
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .foregroundColor(Color(hex: "#2E7D32"))
             }
-            .frame(width: 80, height: 68)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
             .background(
-                RoundedRectangle(cornerRadius: 16)
+                Capsule()
                     .fill(Color.white)
-                    .shadow(color: Color.black.opacity(0.08), radius: 4)
+                    .shadow(color: Color.black.opacity(0.08), radius: 3, y: 2)
             )
-            .rotationEffect(.degrees(shake ? 12 : 0))
         }
+        .buttonStyle(PlainButtonStyle())
     }
 }

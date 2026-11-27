@@ -19,12 +19,12 @@ struct AnimalCharacterView: View {
         ZStack {
             // Shadow under animal
             Capsule()
-                .fill(Color.black.opacity(0.08))
-                .frame(width: 210, height: 28)
-                .offset(y: 105)
-                .scaleEffect(bounceAnimation ? 1.04 : 0.96)
+                .fill(Color.black.opacity(0.12))
+                .frame(width: 260, height: 36)
+                .offset(y: 130)
+                .scaleEffect(bounceAnimation ? 1.05 : 0.95)
             
-            // Procedural Vector Chibi Animal (Matching reference screenshots)
+            // Procedural Vector Chibi Animal (Matching the video)
             ZStack {
                 ProceduralAnimalShapeView(
                     animalType: animalType,
@@ -32,7 +32,7 @@ struct AnimalCharacterView: View {
                     isChewing: isEating,
                     isJumping: isCelebrating
                 )
-                .frame(width: 210, height: 210)
+                .frame(width: 250, height: 250)
                 
                 // Render Active Wounds directly on character body
                 ForEach(Array(wounds.enumerated()), id: \.element.id) { index, wound in
@@ -44,22 +44,22 @@ struct AnimalCharacterView: View {
                         }
                         .buttonStyle(PlainButtonStyle())
                         .position(
-                            x: 210 * wound.position.x,
-                            y: 210 * wound.position.y
+                            x: 250 * wound.position.x,
+                            y: 250 * wound.position.y
                         )
                     } else if wound.kind == .rawScratch {
-                        // Bandage badge on healed scratch (matching ref_clinic_landscape.jpg)
+                        // Bandage badge on healed scratch
                         Text("🩹")
-                            .font(.system(size: 26))
+                            .font(.system(size: 28))
                             .position(
-                                x: 210 * wound.position.x,
-                                y: 210 * wound.position.y
+                                x: 250 * wound.position.x,
+                                y: 250 * wound.position.y
                             )
                             .transition(.scale)
                     }
                 }
             }
-            .frame(width: 210, height: 210)
+            .frame(width: 250, height: 250)
         }
         .onAppear {
             withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) {
@@ -77,12 +77,12 @@ struct WoundBadgeView: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(Color.red.opacity(0.18))
-                .frame(width: 44, height: 44)
-                .scaleEffect(pulse ? 1.2 : 0.95)
+                .fill(Color.red.opacity(0.25))
+                .frame(width: 48, height: 48)
+                .scaleEffect(pulse ? 1.25 : 0.95)
             
             Text(wound.iconEmoji)
-                .font(.system(size: 28))
+                .font(.system(size: 30))
         }
         .onAppear {
             withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) {
