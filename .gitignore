@@ -11,3 +11,8 @@ xcuserdata/
 .build/
 .swiftpm/
 Packages/
+
+# Archives & Temporary Scripts
+*.ipa
+check_runs.py
+monitor_run.py

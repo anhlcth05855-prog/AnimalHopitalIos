@@ -31,9 +31,9 @@ struct TreatmentRoomView: View {
             )
             .ignoresSafeArea()
             
-            VStack(spacing: 8) {
+            VStack(spacing: 6) {
                 // Top Header (Back Button, Title, Health Progress, Audio)
-                HStack {
+                HStack(spacing: 12) {
                     Button(action: {
                         viewModel.backToHome()
                     }) {
@@ -45,14 +45,13 @@ struct TreatmentRoomView: View {
                     Text("Khám Bệnh: \(patient.type.displayName) 🩺")
                         .font(.system(size: 20, weight: .bold, design: .rounded))
                         .foregroundColor(Color(hex: "#263238"))
-                        .padding(.leading, 8)
                     
                     Spacer()
                     
                     // Health Progress Meter
                     HStack(spacing: 8) {
                         Text("❤️ Sức Khỏe:")
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .font(.system(size: 14, weight: .bold, design: .rounded))
                             .foregroundColor(Color(hex: "#FF5252"))
                         
                         // Continuous Progress Bar
@@ -75,7 +74,7 @@ struct TreatmentRoomView: View {
                         .frame(width: 140, height: 14)
                     }
                     .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, 6)
                     .background(Capsule().fill(Color.white.opacity(0.95)))
                     .shadow(color: Color.black.opacity(0.06), radius: 4)
                     
@@ -84,7 +83,7 @@ struct TreatmentRoomView: View {
                     AudioToggleButton()
                 }
                 .padding(.horizontal, 20)
-                .padding(.top, 8)
+                .padding(.top, 6)
                 
                 // Prompt Instruction for Toddlers
                 if let toolHint = engine.guideHintTool {
@@ -109,12 +108,15 @@ struct TreatmentRoomView: View {
                             .fill(Color.white)
                             .shadow(color: Color.black.opacity(0.08), radius: 12, y: 6)
                         
-                        // Procedural Animal Character with Wounds
+                        // Procedural Animal Character with Interactive Wounds
                         AnimalCharacterView(
                             animalType: engine.patient.type,
                             isSad: !engine.allWoundsResolved,
                             isCelebrating: engine.allWoundsResolved,
-                            wounds: engine.patient.wounds
+                            wounds: engine.patient.wounds,
+                            onTapWound: { idx in
+                                engine.handleWoundTapped(index: idx)
+                            }
                         )
                         .background(
                             GeometryReader { proxy in
@@ -129,10 +131,10 @@ struct TreatmentRoomView: View {
                         )
                         
                         // Sparkles effect upon curing
-                        if engine.showSparkles, let location = engine.sparklingEffectLocation {
+                        if engine.showSparkles, let _ = engine.sparklingEffectLocation {
                             Text("✨")
-                                .font(.system(size: 48))
-                                .position(x: 160, y: 120)
+                                .font(.system(size: 52))
+                                .position(x: 170, y: 130)
                                 .transition(.scale)
                         }
                     }
@@ -154,10 +156,10 @@ struct TreatmentRoomView: View {
                                         tool: tool,
                                         isSelected: engine.activeTool == tool,
                                         isRecommended: engine.guideHintTool == tool,
-                                        onDragChanged: { translation, location in
+                                        isBeingDragged: engine.draggingTool == tool,
+                                        onDragChanged: { location in
                                             engine.handleToolDrag(
                                                 tool: tool,
-                                                translation: translation,
                                                 location: location,
                                                 animalFrame: animalFrame
                                             )
@@ -219,6 +221,33 @@ struct TreatmentRoomView: View {
                     .padding(.bottom, 24)
                     .transition(.scale.combined(with: .opacity))
                 }
+            }
+            
+            // Floating Tool Drag Overlay (Rendered at top ZStack layer, NEVER gets clipped or disappears!)
+            if let tool = engine.draggingTool {
+                ZStack {
+                    Circle()
+                        .fill(Color.yellow.opacity(0.5))
+                        .frame(width: 96, height: 96)
+                        .scaleEffect(1.2)
+                    
+                    Circle()
+                        .fill(
+                            LinearGradient(
+                                colors: [Color.white, Color(hex: "#E0F7FA")],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .frame(width: 82, height: 82)
+                        .shadow(color: Color.black.opacity(0.35), radius: 12, x: 0, y: 8)
+                    
+                    Text(tool.iconEmoji)
+                        .font(.system(size: 46))
+                }
+                .position(x: engine.currentDragLocation.x, y: engine.currentDragLocation.y)
+                .allowsHitTesting(false)
+                .zIndex(999)
             }
         }
     }

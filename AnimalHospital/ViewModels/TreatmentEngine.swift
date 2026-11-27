@@ -9,7 +9,7 @@ import Combine
 class TreatmentEngine: ObservableObject {
     @Published var patient: AnimalPatient
     @Published var activeTool: ToolType? = nil
-    @Published var draggedOffset: CGSize = .zero
+    @Published var draggingTool: ToolType? = nil
     @Published var isDragging: Bool = false
     @Published var currentDragLocation: CGPoint = .zero
     
@@ -45,10 +45,19 @@ class TreatmentEngine: ObservableObject {
     }
     
     // MARK: - Drag & Drop Fine Motor Skills Logic
-    func handleToolDrag(tool: ToolType, translation: CGSize, location: CGPoint, animalFrame: CGRect) {
+    func handleToolDrag(tool: ToolType, location: CGPoint, animalFrame: CGRect) {
+        draggingTool = tool
         isDragging = true
-        draggedOffset = translation
         currentDragLocation = location
+        activeTool = tool
+        
+        // Define effective animal bounds (fallback if zero)
+        let effectiveAnimalRect: CGRect
+        if animalFrame.width > 60 && animalFrame.height > 60 {
+            effectiveAnimalRect = animalFrame.insetBy(dx: -20, dy: -20)
+        } else {
+            effectiveAnimalRect = CGRect(x: 40, y: 40, width: 420, height: 350)
+        }
         
         // Check collision between tool location and wounds on the animal
         for index in patient.wounds.indices {
@@ -57,13 +66,17 @@ class TreatmentEngine: ObservableObject {
             
             // Calculate absolute wound position in current frame
             let woundAbsolutePos = CGPoint(
-                x: animalFrame.origin.x + (wound.position.x * animalFrame.width),
-                y: animalFrame.origin.y + (wound.position.y * animalFrame.height)
+                x: effectiveAnimalRect.origin.x + (wound.position.x * effectiveAnimalRect.width),
+                y: effectiveAnimalRect.origin.y + (wound.position.y * effectiveAnimalRect.height)
             )
             
-            // Toddler-friendly hit testing radius (around 60-70 points)
+            // Toddler-friendly hit testing:
+            // 1. Within 100 points of the wound center
+            // 2. OR anywhere inside the animal frame if the dragged tool matches this wound
             let distance = hypot(location.x - woundAbsolutePos.x, location.y - woundAbsolutePos.y)
-            if distance < 65 {
+            let matches = isMatchingTool(tool: tool, wound: wound)
+            
+            if (distance < 100 || (effectiveAnimalRect.contains(location) && matches)) && matches {
                 processToolHit(tool: tool, woundIndex: index, hitLocation: woundAbsolutePos)
                 break
             }
@@ -71,9 +84,38 @@ class TreatmentEngine: ObservableObject {
     }
     
     func handleToolDragEnded() {
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) {
-            draggedOffset = .zero
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.65)) {
+            draggingTool = nil
             isDragging = false
+        }
+    }
+    
+    // MARK: - Direct Tap to Heal (Super accessible for 2-3 year old toddlers)
+    func handleWoundTapped(index: Int) {
+        guard index < patient.wounds.count else { return }
+        let wound = patient.wounds[index]
+        guard !wound.isResolved else { return }
+        
+        // Use active tool if matches, otherwise auto-select the right tool
+        let toolToUse = (activeTool != nil && isMatchingTool(tool: activeTool!, wound: wound))
+            ? activeTool!
+            : wound.requiredTool
+        
+        activeTool = toolToUse
+        let dummyPos = CGPoint(x: 200, y: 200)
+        processToolHit(tool: toolToUse, woundIndex: index, hitLocation: dummyPos)
+    }
+    
+    private func isMatchingTool(tool: ToolType, wound: WoundItem) -> Bool {
+        switch wound.kind {
+        case .tangledVine:
+            return tool == .scissors
+        case .thornSplinter:
+            return tool == .tweezers
+        case .germColony:
+            return tool == .germMagnifier || tool == .disinfectantSpray
+        case .rawScratch:
+            return (wound.progress < 0.5 && tool == .ointment) || (wound.progress >= 0.5 && tool == .bandage) || tool == .ointment || tool == .bandage
         }
     }
     
@@ -89,7 +131,7 @@ class TreatmentEngine: ObservableObject {
         else if wound.kind == .thornSplinter && tool == .tweezers {
             resolveWound(index: woundIndex, location: hitLocation, sound: .pluckTweezer)
         }
-        // Case 3: Germ Colony + Germ Magnifier
+        // Case 3: Germ Colony + Germ Magnifier / Spray
         else if wound.kind == .germColony && (tool == .germMagnifier || tool == .disinfectantSpray) {
             // Trigger germ minigame popup
             activeGermWoundIndex = woundIndex
@@ -100,14 +142,14 @@ class TreatmentEngine: ObservableObject {
         }
         // Case 4: Raw Scratch -> First Ointment, then Bandage
         else if wound.kind == .rawScratch {
-            if wound.progress < 0.5 && tool == .ointment {
+            if wound.progress < 0.5 && (tool == .ointment || tool == .bandage) {
                 patient.wounds[woundIndex].progress = 0.5
                 patient.wounds[woundIndex].requiredTool = .bandage
                 triggerSparkles(at: hitLocation)
                 AudioManager.shared.playSound(.creamRub)
                 HapticFeedbackManager.shared.mediumImpact()
                 updateGuideHint()
-            } else if wound.progress >= 0.5 && tool == .bandage {
+            } else if wound.progress >= 0.5 && (tool == .bandage || tool == .ointment) {
                 resolveWound(index: woundIndex, location: hitLocation, sound: .bandageStick)
             }
         }
@@ -165,4 +207,3 @@ class TreatmentEngine: ObservableObject {
         }
     }
 }
-

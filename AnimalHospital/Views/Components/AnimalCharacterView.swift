@@ -11,6 +11,7 @@ struct AnimalCharacterView: View {
     var isEating: Bool = false
     var isCelebrating: Bool = false
     var wounds: [WoundItem] = []
+    var onTapWound: ((Int) -> Void)? = nil
     
     @State private var bounceAnimation: Bool = false
     
@@ -34,13 +35,18 @@ struct AnimalCharacterView: View {
                 .frame(width: 250, height: 250)
                 
                 // Render Active Wounds directly on character body
-                ForEach(wounds) { wound in
+                ForEach(Array(wounds.enumerated()), id: \.element.id) { index, wound in
                     if !wound.isResolved {
-                        WoundBadgeView(wound: wound)
-                            .position(
-                                x: 250 * wound.position.x,
-                                y: 250 * wound.position.y
-                            )
+                        Button(action: {
+                            onTapWound?(index)
+                        }) {
+                            WoundBadgeView(wound: wound)
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                        .position(
+                            x: 250 * wound.position.x,
+                            y: 250 * wound.position.y
+                        )
                     } else if wound.kind == .rawScratch {
                         // Bandage badge on healed scratch
                         Text("🩹")
@@ -71,12 +77,12 @@ struct WoundBadgeView: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(Color.red.opacity(0.2))
-                .frame(width: 44, height: 44)
+                .fill(Color.red.opacity(0.25))
+                .frame(width: 48, height: 48)
                 .scaleEffect(pulse ? 1.25 : 0.95)
             
             Text(wound.iconEmoji)
-                .font(.system(size: 28))
+                .font(.system(size: 30))
         }
         .onAppear {
             withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) {
