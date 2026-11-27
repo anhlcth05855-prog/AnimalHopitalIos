@@ -10,27 +10,27 @@ struct MainMenuView: View {
     
     var body: some View {
         ZStack {
-            // Cheerful pastel jungle/meadow background
+            // Cheerful pastel medical/meadow background
             LinearGradient(
                 colors: [
-                    Color(red: 0.85, green: 0.95, blue: 0.88),
-                    Color(red: 0.90, green: 0.96, blue: 0.98)
+                    Color(red: 0.88, green: 0.96, blue: 0.90),
+                    Color(red: 0.92, green: 0.97, blue: 0.98)
                 ],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
             .ignoresSafeArea()
             
-            VStack(spacing: 20) {
+            VStack(spacing: 12) {
                 // Top Navigation & Stats Bar
-                HStack {
+                HStack(spacing: 12) {
                     // Hospital Logo / Title
                     HStack(spacing: 8) {
                         Text("🏥")
-                            .font(.system(size: 32))
+                            .font(.system(size: 28))
                         Text("Bệnh Viện Thú Nhỏ")
-                            .font(.system(size: 24, weight: .heavy, design: .rounded))
-                            .foregroundColor(Color.green.opacity(0.85))
+                            .font(.system(size: 22, weight: .heavy, design: .rounded))
+                            .foregroundColor(Color(hex: "#2E7D32"))
                     }
                     
                     Spacer()
@@ -38,30 +38,30 @@ struct MainMenuView: View {
                     // Star Counter
                     HStack(spacing: 6) {
                         Text("⭐")
-                            .font(.system(size: 24))
+                            .font(.system(size: 20))
                         Text("\(viewModel.starsCount)")
-                            .font(.system(size: 22, weight: .bold, design: .rounded))
+                            .font(.system(size: 18, weight: .bold, design: .rounded))
                             .foregroundColor(.orange)
                     }
                     .padding(.horizontal, 14)
                     .padding(.vertical, 6)
-                    .background(Capsule().fill(Color.white.opacity(0.9)))
+                    .background(Capsule().fill(Color.white.opacity(0.95)))
                     .shadow(color: Color.black.opacity(0.06), radius: 4, x: 0, y: 2)
                     
                     // Audio Mute/Unmute
                     AudioToggleButton()
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, 24)
                 .padding(.top, 10)
                 
                 // Welcome Subtitle
-                Text("Chọn một người bạn nhỏ cần giúp đỡ nhé! 🐾")
-                    .font(.system(size: 18, weight: .semibold, design: .rounded))
-                    .foregroundColor(Color.secondary)
+                Text("Chọn Bé Thú Cần Chữa Trị 🐾")
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
+                    .foregroundColor(Color(hex: "#455A64"))
                 
-                // Animal Patient Cards Carousel / Grid
+                // Animal Patient Cards Carousel
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 20) {
+                    HStack(spacing: 18) {
                         ForEach(viewModel.patients) { patient in
                             AnimalSelectionCard(patient: patient) {
                                 viewModel.selectAnimal(patient)
@@ -69,18 +69,18 @@ struct MainMenuView: View {
                         }
                     }
                     .padding(.horizontal, 24)
-                    .padding(.vertical, 10)
+                    .padding(.vertical, 8)
                 }
                 
                 Spacer()
                 
                 // Offline Notice / Toddler Safety Badge
-                HStack(spacing: 8) {
-                    Text("🛡️ Chơi Ngoại Tuyến (Offline) • Thân thiện cho bé 2-5 tuổi")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
-                        .foregroundColor(Color.gray)
+                HStack(spacing: 6) {
+                    Text("🛡️ Chơi Ngoại Tuyến (Offline 100%) • Tối ưu cho bé 2-3 tuổi")
+                        .font(.system(size: 13, weight: .medium, design: .rounded))
+                        .foregroundColor(Color(hex: "#78909C"))
                 }
-                .padding(.bottom, 12)
+                .padding(.bottom, 8)
             }
         }
     }
@@ -94,68 +94,79 @@ struct AnimalSelectionCard: View {
     
     var body: some View {
         Button(action: onSelect) {
-            VStack(spacing: 12) {
+            VStack(spacing: 8) {
+                // Top Status Strip (Orange or Green)
+                Rectangle()
+                    .fill(patient.isReleased ? Color.green : Color.orange)
+                    .frame(height: 6)
+                    .cornerRadius(3)
+                    .padding(.horizontal, 14)
+                    .padding(.top, 8)
+                
                 // Status Badge
                 HStack {
                     if patient.isReleased {
                         Text("Đã Khỏe Mạnh ✨")
-                            .font(.system(size: 12, weight: .bold, design: .rounded))
+                            .font(.system(size: 11, weight: .bold, design: .rounded))
                             .foregroundColor(.green)
                             .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(Capsule().fill(Color.green.opacity(0.15)))
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(Color.green.opacity(0.12)))
                     } else if patient.isTreated {
                         Text("Cần Chăm Sóc 🥣")
-                            .font(.system(size: 12, weight: .bold, design: .rounded))
+                            .font(.system(size: 11, weight: .bold, design: .rounded))
                             .foregroundColor(.orange)
                             .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(Capsule().fill(Color.orange.opacity(0.15)))
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(Color.orange.opacity(0.12)))
                     } else {
                         Text("Cần Cứu Chữa! 🆘")
-                            .font(.system(size: 12, weight: .bold, design: .rounded))
+                            .font(.system(size: 11, weight: .bold, design: .rounded))
                             .foregroundColor(.red)
                             .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(Capsule().fill(Color.red.opacity(0.15)))
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(Color.red.opacity(0.12)))
                     }
                     Spacer()
                 }
+                .padding(.horizontal, 14)
                 
-                // Animal Portrait
-                ZStack {
-                    Circle()
-                        .fill(patient.type.primaryColor.opacity(0.2))
-                        .frame(width: 130, height: 130)
-                    
-                    Text(patient.type.iconEmoji)
-                        .font(.system(size: 85))
-                        .scaleEffect(isHovering ? 1.08 : 1.0)
-                }
+                // Chibi Procedural Animal Face (Matching the video)
+                ProceduralAnimalShapeView(
+                    animalType: patient.type,
+                    expression: patient.isReleased ? .happy : .sad
+                )
+                .frame(width: 130, height: 130)
+                .scaleEffect(isHovering ? 1.05 : 0.98)
                 
                 // Animal Name
                 Text(patient.type.displayName)
-                    .font(.system(size: 20, weight: .bold, design: .rounded))
-                    .foregroundColor(.primary)
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
+                    .foregroundColor(Color(hex: "#263238"))
                 
-                // Action Button Indicator
-                Text(patient.isReleased ? "Khám lại" : "Chữa trị ngay")
-                    .font(.system(size: 15, weight: .heavy, design: .rounded))
+                // Favorite Food
+                Text("\(patient.type.favoriteFoodEmoji) Thích: \(patient.type.favoriteFoodName)")
+                    .font(.system(size: 12, weight: .medium, design: .rounded))
+                    .foregroundColor(Color(hex: "#546E7A"))
+                
+                // Action Button
+                Text(patient.isReleased ? "Khám lại 🩺" : "Chữa trị ngay")
+                    .font(.system(size: 14, weight: .heavy, design: .rounded))
                     .foregroundColor(.white)
-                    .padding(.horizontal, 22)
-                    .padding(.vertical, 10)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 9)
                     .background(
                         Capsule()
                             .fill(patient.isReleased ? Color.blue : Color.orange)
                     )
-                    .shadow(color: Color.orange.opacity(0.3), radius: 6, x: 0, y: 3)
+                    .padding(.horizontal, 14)
+                    .padding(.bottom, 12)
             }
-            .padding(18)
-            .frame(width: 210, height: 320)
+            .frame(width: 200, height: 290)
             .background(
-                RoundedRectangle(cornerRadius: 26)
+                RoundedRectangle(cornerRadius: 24)
                     .fill(Color.white)
-                    .shadow(color: Color.black.opacity(0.08), radius: 10, x: 0, y: 6)
+                    .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 4)
             )
         }
         .buttonStyle(PlainButtonStyle())
@@ -166,4 +177,3 @@ struct AnimalSelectionCard: View {
         }
     }
 }
-

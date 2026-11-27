@@ -13,89 +13,51 @@ struct AnimalCharacterView: View {
     var wounds: [WoundItem] = []
     
     @State private var bounceAnimation: Bool = false
-    @State private var earWiggle: Bool = false
     
     var body: some View {
         ZStack {
             // Shadow under animal
             Capsule()
                 .fill(Color.black.opacity(0.12))
-                .frame(width: 260, height: 40)
+                .frame(width: 260, height: 36)
                 .offset(y: 130)
                 .scaleEffect(bounceAnimation ? 1.05 : 0.95)
             
-            // Animal Character Illustration Box
-            VStack(spacing: 4) {
-                // Main Animated Face/Body Avatar
-                ZStack {
-                    // Soft Glowing Background Halo
-                    Circle()
-                        .fill(animalType.primaryColor.opacity(0.25))
-                        .frame(width: 230, height: 230)
-                        .scaleEffect(bounceAnimation ? 1.03 : 0.97)
-                    
-                    // Large Character Face Display
-                    Text(animalType.iconEmoji)
-                        .font(.system(size: 150))
-                        .shadow(color: Color.black.opacity(0.15), radius: 8, x: 0, y: 6)
-                        .offset(y: bounceAnimation ? -8 : 0)
-                        .rotationEffect(.degrees(earWiggle ? 3 : -3))
-                    
-                    // Expression overlay (tears when sad, sparkles when celebrating, nom-nom heart when eating)
-                    if isEating {
-                        Text("❤️")
-                            .font(.system(size: 40))
-                            .offset(x: 50, y: -60)
+            // Procedural Vector Chibi Animal (Matching the video)
+            ZStack {
+                ProceduralAnimalShapeView(
+                    animalType: animalType,
+                    expression: isSad ? .sad : .happy,
+                    isChewing: isEating,
+                    isJumping: isCelebrating
+                )
+                .frame(width: 250, height: 250)
+                
+                // Render Active Wounds directly on character body
+                ForEach(wounds) { wound in
+                    if !wound.isResolved {
+                        WoundBadgeView(wound: wound)
+                            .position(
+                                x: 250 * wound.position.x,
+                                y: 250 * wound.position.y
+                            )
+                    } else if wound.kind == .rawScratch {
+                        // Bandage badge on healed scratch
+                        Text("🩹")
+                            .font(.system(size: 28))
+                            .position(
+                                x: 250 * wound.position.x,
+                                y: 250 * wound.position.y
+                            )
                             .transition(.scale)
-                    } else if isCelebrating {
-                        Text("⭐")
-                            .font(.system(size: 42))
-                            .offset(x: -50, y: -60)
-                    } else if isSad {
-                        Text("💧")
-                            .font(.system(size: 32))
-                            .offset(x: 48, y: -10)
-                    }
-                    
-                    // Render Active Wounds directly on character body
-                    ForEach(wounds) { wound in
-                        if !wound.isResolved {
-                            WoundBadgeView(wound: wound)
-                                .position(
-                                    x: 230 * wound.position.x,
-                                    y: 230 * wound.position.y
-                                )
-                        } else if wound.kind == .rawScratch {
-                            // Bandage badge on healed scratch
-                            Text("🩹")
-                                .font(.system(size: 28))
-                                .position(
-                                    x: 230 * wound.position.x,
-                                    y: 230 * wound.position.y
-                                )
-                                .transition(.scale)
-                        }
                     }
                 }
-                .frame(width: 230, height: 230)
-                
-                // Animal Name Banner
-                Text(animalType.displayName)
-                    .font(.system(size: 20, weight: .bold, design: .rounded))
-                    .foregroundColor(.primary)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 6)
-                    .background(
-                        Capsule()
-                            .fill(Color.white.opacity(0.9))
-                            .shadow(color: Color.black.opacity(0.08), radius: 4, x: 0, y: 2)
-                    )
             }
+            .frame(width: 250, height: 250)
         }
         .onAppear {
             withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) {
                 bounceAnimation = true
-                earWiggle = true
             }
         }
     }
@@ -123,4 +85,3 @@ struct WoundBadgeView: View {
         }
     }
 }
-
