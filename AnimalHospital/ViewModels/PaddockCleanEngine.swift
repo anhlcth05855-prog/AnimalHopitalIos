@@ -35,13 +35,13 @@ enum CleanTool: String, CaseIterable, Identifiable {
 
 class PaddockCleanEngine: ObservableObject {
     @Published var patient: AnimalPatient
-    @Published var selectedTool: CleanTool = .waterHose
+    @Published var selectedTool: CleanTool = .broom
     @Published var draggedOffset: CGSize = .zero
     @Published var isDraggingTool: Bool = false
     
     // Status
     @Published var mudCleanProgress: Double = 0.0      // 0.0 to 1.0
-    @Published var trashPickedCount: Int = 0          // 3 items to pick
+    @Published var trashPickedCount: Int = 0          // 4 items to pick
     @Published var fenceScrubProgress: Double = 0.0   // 0.0 to 1.0
     @Published var foodEatenCount: Int = 0            // 3 bites to full
     
@@ -55,7 +55,7 @@ class PaddockCleanEngine: ObservableObject {
     }
     
     var isPaddockFullyCleaned: Bool {
-        mudCleanProgress >= 1.0 && trashPickedCount >= 3 && fenceScrubProgress >= 1.0
+        trashPickedCount >= 4 || (mudCleanProgress >= 1.0 && trashPickedCount >= 3)
     }
     
     var isFullySatisfied: Bool {
@@ -70,8 +70,7 @@ class PaddockCleanEngine: ObservableObject {
     
     // Handle sweeping trash
     func sweepTrashItem(index: Int) {
-        guard selectedTool == .broom else { return }
-        trashPickedCount += 1
+        trashPickedCount = min(4, trashPickedCount + 1)
         AudioManager.shared.playSound(.broomSweep)
         HapticFeedbackManager.shared.lightImpact()
         checkCompletion()
@@ -79,7 +78,6 @@ class PaddockCleanEngine: ObservableObject {
     
     // Handle water spraying mud
     func sprayWaterOnMud() {
-        guard selectedTool == .waterHose else { return }
         mudCleanProgress = min(1.0, mudCleanProgress + 0.25)
         AudioManager.shared.playSound(.waterSplash)
         HapticFeedbackManager.shared.lightImpact()
@@ -88,14 +86,13 @@ class PaddockCleanEngine: ObservableObject {
     
     // Handle sponge scrubbing
     func scrubFence() {
-        guard selectedTool == .spongeScrubber else { return }
         fenceScrubProgress = min(1.0, fenceScrubProgress + 0.25)
         AudioManager.shared.playSound(.creamRub)
         HapticFeedbackManager.shared.lightImpact()
         checkCompletion()
     }
     
-    // Handle feeding animal (drag food to mouth)
+    // Handle feeding animal (drag food to mouth or tap plate)
     func feedBite() {
         guard foodEatenCount < 3 else { return }
         foodEatenCount += 1
@@ -106,6 +103,12 @@ class PaddockCleanEngine: ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
             self.isAnimalHappyEating = false
             self.checkCompletion()
+        }
+    }
+    
+    func feedFood(correctFood: Bool) {
+        if correctFood {
+            feedBite()
         }
     }
     
@@ -123,4 +126,3 @@ class PaddockCleanEngine: ObservableObject {
         }
     }
 }
-
