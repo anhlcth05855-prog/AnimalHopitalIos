@@ -5,10 +5,13 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build & Export IPA
-    runs-on: macos-14
+    runs-on: macos-13
 
     steps:
       - name: Checkout Code
@@ -16,7 +19,7 @@ jobs:
 
       - name: Select Xcode Version
         run: |
-          sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode_15.2.app/Contents/Developer || true
+          sudo xcode-select -s /Applications/Xcode_15.2.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode_15.0.1.app/Contents/Developer || true
           xcodebuild -version
 
       - name: Build Application with Xcode
@@ -32,7 +35,7 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             COMPILER_INDEX_STORE_ENABLE=NO
 
-      - name: Package App into IPA (Payload Archive)
+      - name: Package App into IPA
         run: |
           mkdir -p Payload
           cp -r derived_data/Build/Products/Release-iphoneos/AnimalHospital.app Payload/
