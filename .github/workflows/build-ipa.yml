@@ -1,0 +1,64 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build & Export IPA
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Select Xcode Version
+        run: |
+          sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode_15.2.app/Contents/Developer || true
+          xcodebuild -version
+
+      - name: Build Application with Xcode
+        run: |
+          xcodebuild clean build \
+            -project AnimalHospital.xcodeproj \
+            -scheme AnimalHospital \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath derived_data \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            COMPILER_INDEX_STORE_ENABLE=NO
+
+      - name: Package App into IPA (Payload Archive)
+        run: |
+          mkdir -p Payload
+          cp -r derived_data/Build/Products/Release-iphoneos/AnimalHospital.app Payload/
+          zip -qr AnimalHospital.ipa Payload
+          ls -lh AnimalHospital.ipa
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnimalHospital-IPA
+          path: AnimalHospital.ipa
+          retention-days: 30
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/main'
+        with:
+          tag_name: v1.0.0-${{ github.run_number }}
+          name: "Animal Hospital iOS IPA v1.0.0 (Build ${{ github.run_number }})"
+          body: |
+            ### 🐾 Animal Hospital — Baby Games (iOS / iPadOS)
+            File cài đặt `.ipa` đã được build tự động thành công từ mã nguồn Swift & SwiftUI!
+            
+            #### 📱 Hướng Dẫn Cài Đặt Lên iPhone / iPad:
+            - **Cách 1 (Khuyên dùng trên Windows):** Tải file `AnimalHospital.ipa` về, mở **Sideloadly** cắm cáp iPhone và kéo file vào để cài đặt với Apple ID miễn phí.
+            - **Cách 2:** Cài đặt qua **AltStore**, **Scarlet**, **TrollStore** hoặc **Esig**.
+          files: AnimalHospital.ipa
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
