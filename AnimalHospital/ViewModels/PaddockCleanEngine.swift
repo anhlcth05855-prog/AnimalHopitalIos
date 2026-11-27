@@ -6,47 +6,40 @@
 import SwiftUI
 import Combine
 
-enum CleanTool: String, CaseIterable, Identifiable {
-    case waterHose = "hose"
-    case spongeScrubber = "sponge"
-    case broom = "broom"
-    case foodBowl = "food"
-    
-    var id: String { rawValue }
-    
-    var title: String {
-        switch self {
-        case .waterHose: return "Vòi Xịt Nước"
-        case .spongeScrubber: return "Bọt Biển Lau"
-        case .broom: return "Chổi Quét Rác"
-        case .foodBowl: return "Thức Ăn Ngon"
-        }
-    }
-    
-    var iconEmoji: String {
-        switch self {
-        case .waterHose: return "🚿"
-        case .spongeScrubber: return "🧽"
-        case .broom: return "🧹"
-        case .foodBowl: return "🥣"
-        }
-    }
+struct PaddockDirtItem: Identifiable {
+    let id: Int
+    let emoji: String
+    let name: String
+    let xOffset: CGFloat
+    let yOffset: CGFloat
+    var isCleaned: Bool = false
 }
 
 class PaddockCleanEngine: ObservableObject {
     @Published var patient: AnimalPatient
-    @Published var selectedTool: CleanTool = .broom
-    @Published var draggedOffset: CGSize = .zero
-    @Published var isDraggingTool: Bool = false
     
-    // Status
-    @Published var mudCleanProgress: Double = 0.0      // 0.0 to 1.0
-    @Published var trashPickedCount: Int = 0          // 4 items to pick
-    @Published var fenceScrubProgress: Double = 0.0   // 0.0 to 1.0
+    // Dirt items on the paddock ground
+    @Published var dirtItems: [PaddockDirtItem] = [
+        PaddockDirtItem(id: 0, emoji: "🍂", name: "Lá khô", xOffset: -140, yOffset: 75),
+        PaddockDirtItem(id: 1, emoji: "💩", name: "Bãi phân", xOffset: -50, yOffset: 90),
+        PaddockDirtItem(id: 2, emoji: "🟤", name: "Bùn đất", xOffset: 60, yOffset: 85),
+        PaddockDirtItem(id: 3, emoji: "🧃", name: "Hộp rác", xOffset: 150, yOffset: 75)
+    ]
+    
+    // Sponge dragging
+    @Published var isDraggingSponge: Bool = false
+    @Published var spongeLocation: CGPoint = .zero
+    
+    // Food dragging
+    @Published var draggingFoodEmoji: String? = nil
+    @Published var draggingFoodName: String = ""
+    @Published var foodDragLocation: CGPoint = .zero
+    
+    // Status counts
     @Published var foodEatenCount: Int = 0            // 3 bites to full
-    
     @Published var isAnimalHappyEating: Bool = false
     @Published var showCleanCelebration: Bool = false
+    @Published var flyingFoodEmoji: String? = nil
     
     var onPaddockCareCompleted: ((AnimalPatient) -> Void)?
     
@@ -54,49 +47,54 @@ class PaddockCleanEngine: ObservableObject {
         self.patient = patient
     }
     
+    var trashPickedCount: Int {
+        dirtItems.filter { $0.isCleaned }.count
+    }
+    
     var isPaddockFullyCleaned: Bool {
-        trashPickedCount >= 4 || (mudCleanProgress >= 1.0 && trashPickedCount >= 3)
+        trashPickedCount >= dirtItems.count
     }
     
     var isFullySatisfied: Bool {
         isPaddockFullyCleaned && foodEatenCount >= 3
     }
     
-    func selectTool(_ tool: CleanTool) {
-        selectedTool = tool
-        AudioManager.shared.playSound(.tap)
-        HapticFeedbackManager.shared.selection()
-    }
+    // MARK: - Cleaning Actions
     
-    // Handle sweeping trash
-    func sweepTrashItem(index: Int) {
-        trashPickedCount = min(4, trashPickedCount + 1)
+    func cleanDirtItem(byId id: Int) {
+        guard let idx = dirtItems.firstIndex(where: { $0.id == id && !$0.isCleaned }) else { return }
+        dirtItems[idx].isCleaned = true
         AudioManager.shared.playSound(.broomSweep)
         HapticFeedbackManager.shared.lightImpact()
         checkCompletion()
     }
     
-    // Handle water spraying mud
-    func sprayWaterOnMud() {
-        mudCleanProgress = min(1.0, mudCleanProgress + 0.25)
-        AudioManager.shared.playSound(.waterSplash)
-        HapticFeedbackManager.shared.lightImpact()
-        checkCompletion()
+    func cleanNextDirtItem() {
+        if let next = dirtItems.first(where: { !$0.isCleaned }) {
+            cleanDirtItem(byId: next.id)
+        }
     }
     
-    // Handle sponge scrubbing
-    func scrubFence() {
-        fenceScrubProgress = min(1.0, fenceScrubProgress + 0.25)
-        AudioManager.shared.playSound(.creamRub)
-        HapticFeedbackManager.shared.lightImpact()
-        checkCompletion()
+    func checkSpongeCollision(at location: CGPoint, dirtFrames: [Int: CGRect]) {
+        for item in dirtItems where !item.isCleaned {
+            if let frame = dirtFrames[item.id] {
+                let dist = hypot(location.x - frame.midX, location.y - frame.midY)
+                if dist < 65 {
+                    cleanDirtItem(byId: item.id)
+                    AudioManager.shared.playSound(.waterSplash)
+                    break
+                }
+            }
+        }
     }
     
-    // Handle feeding animal (drag food to mouth or tap plate)
-    func feedBite() {
+    // MARK: - Feeding Actions
+    
+    func feedBite(foodEmoji: String, isFavorite: Bool) {
         guard foodEatenCount < 3 else { return }
         foodEatenCount += 1
         isAnimalHappyEating = true
+        
         AudioManager.shared.playSound(.munchEat)
         HapticFeedbackManager.shared.mediumImpact()
         
@@ -107,8 +105,16 @@ class PaddockCleanEngine: ObservableObject {
     }
     
     func feedFood(correctFood: Bool) {
-        if correctFood {
-            feedBite()
+        feedBite(foodEmoji: patient.type.favoriteFoodEmoji, isFavorite: correctFood)
+    }
+    
+    // Sweep trash compatibility
+    func sweepTrashItem(index: Int) {
+        if index < dirtItems.count {
+            dirtItems[index].isCleaned = true
+            AudioManager.shared.playSound(.broomSweep)
+            HapticFeedbackManager.shared.lightImpact()
+            checkCompletion()
         }
     }
     
