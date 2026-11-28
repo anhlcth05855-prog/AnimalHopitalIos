@@ -14,5 +14,12 @@ Packages/
 
 # Archives & Temporary Scripts
 *.ipa
-check_runs.py
-monitor_run.py
+*.apk
+*.py
+
+# Android & Gradle & Editor Build Junk
+.gradle/
+app/build/
+.idea/
+local.properties
+node_modules/

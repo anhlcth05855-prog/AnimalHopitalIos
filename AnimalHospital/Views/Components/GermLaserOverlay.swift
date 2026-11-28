@@ -33,7 +33,7 @@ struct GermLaserOverlay: View {
             
             VStack(spacing: 16) {
                 // Header prompt
-                Text("🔍 Chạm để diệt vi khuẩn!")
+                Text("🔍 Tap to clean the germs!")
                     .font(.system(size: 22, weight: .bold, design: .rounded))
                     .foregroundColor(.white)
                     .padding(.horizontal, 24)
@@ -69,7 +69,7 @@ struct GermLaserOverlay: View {
                 }
                 .scaleEffect(lensScale)
                 
-                Text("Còn lại: \(germsLeft) vi khuẩn")
+                Text("Remaining: \(germsLeft) germs")
                     .font(.system(size: 16, weight: .medium, design: .rounded))
                     .foregroundColor(.white)
             }
@@ -113,4 +113,3 @@ struct AnimatedGermItem: View {
         }
     }
 }
-

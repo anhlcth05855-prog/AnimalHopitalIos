@@ -2,7 +2,7 @@
 //  PaddockCareView.swift
 //  AnimalHospital
 //
-//  Redesigned with super intuitive cleaning (Tap & Drag Sponge) & feeding (Tap & Drag All Foods)
+//  Redesigned with super intuitive cleaning (Tap & Drag Sponge) & feeding (Tap & Drag All Foods - English UI)
 //
 
 import SwiftUI
@@ -79,7 +79,7 @@ struct PaddockCareView: View {
                     }
                     
                     // Title
-                    Text("Chăm Sóc: \(patient.type.displayName) 🏡")
+                    Text("Care: \(patient.type.displayName) 🏡")
                         .font(.system(size: 17, weight: .bold, design: .rounded))
                         .foregroundColor(Color(hex: "#263238"))
                     
@@ -87,7 +87,7 @@ struct PaddockCareView: View {
                     
                     // Clean Status Badge
                     HStack(spacing: 6) {
-                        Text(engine.isPaddockFullyCleaned ? "✨ Chuồng Sạch Bóng! ✅" : "🧹 Dọn chuồng: \(engine.trashPickedCount)/4")
+                        Text(engine.isPaddockFullyCleaned ? "✨ Paddock Clean! ✅" : "🧹 Clean: \(engine.trashPickedCount)/4")
                             .font(.system(size: 12, weight: .bold, design: .rounded))
                             .foregroundColor(engine.isPaddockFullyCleaned ? Color(hex: "#1B5E20") : Color(hex: "#37474F"))
                     }
@@ -101,7 +101,7 @@ struct PaddockCareView: View {
                     
                     // Feed Status Badge
                     HStack(spacing: 6) {
-                        Text(engine.foodEatenCount >= 3 ? "😋 Bé Đã No Nê! ✅" : "🥣 Cho ăn: \(engine.foodEatenCount)/3")
+                        Text(engine.foodEatenCount >= 3 ? "😋 Fully Fed! ✅" : "🥣 Feeding: \(engine.foodEatenCount)/3")
                             .font(.system(size: 12, weight: .bold, design: .rounded))
                             .foregroundColor(engine.foodEatenCount >= 3 ? Color(hex: "#1B5E20") : Color(hex: "#37474F"))
                     }
@@ -173,7 +173,7 @@ struct PaddockCareView: View {
                             HStack(spacing: 5) {
                                 Text("💭")
                                     .font(.system(size: 14))
-                                Text("Thèm:")
+                                Text("Craving:")
                                     .font(.system(size: 11, weight: .bold, design: .rounded))
                                     .foregroundColor(Color(hex: "#37474F"))
                                 Text(patient.type.favoriteFoodEmoji)
@@ -194,7 +194,6 @@ struct PaddockCareView: View {
                                     engine.cleanDirtItem(byId: item.id)
                                 }) {
                                     ZStack {
-                                        // Soft highlight circle
                                         Circle()
                                             .fill(Color.white.opacity(0.35))
                                             .frame(width: 48, height: 48)
@@ -226,7 +225,7 @@ struct PaddockCareView: View {
                     
                     // MARK: - Right Shelf: Sponge Tool 🧽 (Tap or Drag to Clean)
                     VStack(spacing: 4) {
-                        Text("Dụng Cụ 🧽")
+                        Text("Cleaning 🧽")
                             .font(.system(size: 11, weight: .heavy, design: .rounded))
                             .foregroundColor(Color(hex: "#455A64"))
                             .padding(.top, 6)
@@ -267,7 +266,7 @@ struct PaddockCareView: View {
                                 }
                             )
                             
-                            Text("Chạm hoặc Kéo để lau")
+                            Text("Tap or Drag to clean")
                                 .font(.system(size: 9, weight: .bold, design: .rounded))
                                 .foregroundColor(Color(hex: "#5D4037"))
                                 .multilineTextAlignment(.center)
@@ -289,15 +288,15 @@ struct PaddockCareView: View {
                 
                 // MARK: - Bottom Bar: 3 Food Plates (Tap OR Drag to Feed)
                 HStack(spacing: 14) {
-                    Text("Bữa Ăn Ngon 🥣:")
+                    Text("Yummy Meal 🥣:")
                         .font(.system(size: 13, weight: .bold, design: .rounded))
                         .foregroundColor(Color(hex: "#33691E"))
                     
-                    // Plate 1: Favorite Food (Guaranteed Delicious)
+                    // Plate 1: Favorite Food
                     InteractiveFoodPlate(
                         emoji: patient.type.favoriteFoodEmoji,
                         name: patient.type.favoriteFoodName,
-                        badge: "⭐ Thích nhất!",
+                        badge: "⭐ Favorite!",
                         isFavorite: true,
                         onTap: {
                             feedAnimal(emoji: patient.type.favoriteFoodEmoji, isFavorite: true)
@@ -313,18 +312,18 @@ struct PaddockCareView: View {
                         }
                     )
                     
-                    // Plate 2: Fresh Milk (Delicious for all animals)
+                    // Plate 2: Fresh Milk
                     InteractiveFoodPlate(
                         emoji: "🥛",
-                        name: "Sữa ấm thơm",
-                        badge: "Ngon tuyệt",
+                        name: "Warm Milk",
+                        badge: "Delicious",
                         isFavorite: false,
                         onTap: {
                             feedAnimal(emoji: "🥛", isFavorite: false)
                         },
                         onDragChanged: { loc in
                             engine.draggingFoodEmoji = "🥛"
-                            engine.draggingFoodName = "Sữa tươi"
+                            engine.draggingFoodName = "Warm Milk"
                             engine.foodDragLocation = loc
                         },
                         onDragEnded: { loc in
@@ -333,18 +332,18 @@ struct PaddockCareView: View {
                         }
                     )
                     
-                    // Plate 3: Sweet Apple (Delicious fruit treat)
+                    // Plate 3: Sweet Apple
                     InteractiveFoodPlate(
                         emoji: "🍎",
-                        name: "Táo ngọt giòn",
-                        badge: "Thanh mát",
+                        name: "Crisp Apple",
+                        badge: "Sweet & Fresh",
                         isFavorite: false,
                         onTap: {
                             feedAnimal(emoji: "🍎", isFavorite: false)
                         },
                         onDragChanged: { loc in
                             engine.draggingFoodEmoji = "🍎"
-                            engine.draggingFoodName = "Táo ngọt"
+                            engine.draggingFoodName = "Crisp Apple"
                             engine.foodDragLocation = loc
                         },
                         onDragEnded: { loc in
@@ -412,7 +411,7 @@ struct PaddockCareView: View {
                         viewModel.completePaddockCare(for: patient)
                     }) {
                         HStack(spacing: 8) {
-                            Text("Bé Đã Khỏe Mạnh! Thả Về Tự Nhiên 🌿")
+                            Text("Healthy & Strong! Release to Nature 🌿")
                             Text("➔")
                         }
                         .font(.system(size: 16, weight: .heavy, design: .rounded))
@@ -441,7 +440,6 @@ struct PaddockCareView: View {
     }
     
     private func handleFoodDropped(at location: CGPoint, emoji: String, isFavorite: Bool) {
-        // Feed if dropped near animal (generous radius of 150pt) or anywhere in center
         let isNearAnimal = animalFrame != .zero && animalFrame.insetBy(dx: -50, dy: -50).contains(location)
         if isNearAnimal || location.y < 300 {
             feedAnimal(emoji: emoji, isFavorite: isFavorite)

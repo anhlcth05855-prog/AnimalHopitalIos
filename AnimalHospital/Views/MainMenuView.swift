@@ -2,7 +2,7 @@
 //  MainMenuView.swift
 //  AnimalHospital
 //
-//  Matching Image 2 Reference
+//  Matching Image 2 Reference (English UI)
 //
 
 import SwiftUI
@@ -12,7 +12,7 @@ struct MainMenuView: View {
     
     var body: some View {
         ZStack {
-            // Soft meadow pastel background (Matching Image 2)
+            // Soft meadow pastel background
             LinearGradient(
                 colors: [
                     Color(hex: "#E8F5E9"),
@@ -24,20 +24,20 @@ struct MainMenuView: View {
             .ignoresSafeArea()
             
             VStack(spacing: 6) {
-                // MARK: - Top Navigation Bar (Matching Image 2)
+                // MARK: - Top Navigation Bar
                 HStack(spacing: 12) {
                     // Hospital Logo / Title
                     HStack(spacing: 8) {
                         Text("🏥")
                             .font(.system(size: 24))
-                        Text("Bệnh Viện Thú Nhỏ")
+                        Text("Animal Hospital")
                             .font(.system(size: 20, weight: .heavy, design: .rounded))
                             .foregroundColor(Color(hex: "#2E7D32"))
                     }
                     
                     Spacer()
                     
-                    // Grid Menu Icon (Matching Image 2 top right)
+                    // Grid Menu Icon
                     ZStack {
                         Circle()
                             .fill(Color.white)
@@ -72,11 +72,11 @@ struct MainMenuView: View {
                 .padding(.top, 6)
                 
                 // Welcome Subtitle
-                Text("Chọn Bé Thú Cần Chữa Trị 🐾")
+                Text("Choose a Little Patient to Heal 🐾")
                     .font(.system(size: 15, weight: .bold, design: .rounded))
                     .foregroundColor(Color(hex: "#455A64"))
                 
-                // MARK: - Animal Patient Cards Carousel (Matching Image 2)
+                // MARK: - Animal Patient Cards Carousel
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 16) {
                         ForEach(viewModel.patients) { patient in
@@ -93,7 +93,7 @@ struct MainMenuView: View {
                 
                 // Toddler Safety & Offline Badge
                 HStack(spacing: 6) {
-                    Text("🛡️ Chơi Ngoại Tuyến (Offline 100%) • Tối ưu cho bé 2-3 tuổi")
+                    Text("🛡️ 100% Offline Play • Perfect for Toddlers (Ages 2-3)")
                         .font(.system(size: 11, weight: .semibold, design: .rounded))
                         .foregroundColor(Color(hex: "#78909C"))
                 }
@@ -103,7 +103,7 @@ struct MainMenuView: View {
     }
 }
 
-// MARK: - Animal Selection Card (Matching Image 2)
+// MARK: - Animal Selection Card
 struct AnimalSelectionCard: View {
     let patient: AnimalPatient
     let onSelect: () -> Void
@@ -111,7 +111,7 @@ struct AnimalSelectionCard: View {
     var body: some View {
         Button(action: onSelect) {
             VStack(spacing: 4) {
-                // Top Status Strip (Orange or Green)
+                // Top Status Strip
                 Rectangle()
                     .fill(patient.isReleased ? Color.green : Color.orange)
                     .frame(height: 4)
@@ -122,21 +122,21 @@ struct AnimalSelectionCard: View {
                 // Status Badge
                 HStack {
                     if patient.isReleased {
-                        Text("Đã Khỏe Mạnh ✨")
+                        Text("Healthy & Happy ✨")
                             .font(.system(size: 9, weight: .bold, design: .rounded))
                             .foregroundColor(.green)
                             .padding(.horizontal, 7)
                             .padding(.vertical, 2)
                             .background(Capsule().fill(Color.green.opacity(0.12)))
                     } else if patient.isTreated {
-                        Text("Cần Chăm Sóc 🥣")
+                        Text("Needs Paddock Care 🥣")
                             .font(.system(size: 9, weight: .bold, design: .rounded))
                             .foregroundColor(.orange)
                             .padding(.horizontal, 7)
                             .padding(.vertical, 2)
                             .background(Capsule().fill(Color.orange.opacity(0.12)))
                     } else {
-                        Text("Cần Cứu Chữa! 🆘")
+                        Text("Needs Healing! 🆘")
                             .font(.system(size: 9, weight: .bold, design: .rounded))
                             .foregroundColor(.red)
                             .padding(.horizontal, 7)
@@ -147,7 +147,7 @@ struct AnimalSelectionCard: View {
                 }
                 .padding(.horizontal, 10)
                 
-                // Chibi Procedural Animal Face (Matching Image 2)
+                // Chibi Procedural Animal Face
                 ProceduralAnimalShapeView(
                     animalType: patient.type,
                     expression: patient.isReleased ? .happy : .sad
@@ -160,12 +160,12 @@ struct AnimalSelectionCard: View {
                     .foregroundColor(Color(hex: "#263238"))
                 
                 // Favorite Food
-                Text("\(patient.type.favoriteFoodEmoji) Thích: \(patient.type.favoriteFoodName)")
+                Text("\(patient.type.favoriteFoodEmoji) Loves: \(patient.type.favoriteFoodName)")
                     .font(.system(size: 10, weight: .medium, design: .rounded))
                     .foregroundColor(Color(hex: "#546E7A"))
                 
                 // Action Button
-                Text(patient.isReleased ? "Khám lại 🩺" : "Chữa trị ngay")
+                Text(patient.isReleased ? "Checkup Again 🩺" : "Heal Now ➔")
                     .font(.system(size: 12, weight: .heavy, design: .rounded))
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)

@@ -23,16 +23,16 @@ enum AnimalType: String, CaseIterable, Identifiable {
     
     var displayName: String {
         switch self {
-        case .tiger: return "Bé Hổ (Tiger)"
-        case .monkey: return "Bé Khỉ (Monkey)"
-        case .hippo: return "Bé Hà Mã (Hippo)"
-        case .sheep: return "Bé Cừu (Sheep)"
-        case .lion: return "Bé Sư Tử (Lion)"
-        case .elephant: return "Bé Voi (Elephant)"
-        case .panda: return "Gấu Trúc (Panda)"
-        case .rabbit: return "Bé Thỏ (Rabbit)"
-        case .puppy: return "Chó Cún (Puppy)"
-        case .kitten: return "Mèo Con (Kitten)"
+        case .tiger: return "Little Tiger"
+        case .monkey: return "Little Monkey"
+        case .hippo: return "Little Hippo"
+        case .sheep: return "Little Sheep"
+        case .lion: return "Little Lion"
+        case .elephant: return "Little Elephant"
+        case .panda: return "Panda Bear"
+        case .rabbit: return "Little Rabbit"
+        case .puppy: return "Cute Puppy"
+        case .kitten: return "Cute Kitten"
         }
     }
     
@@ -83,31 +83,31 @@ enum AnimalType: String, CaseIterable, Identifiable {
     
     var favoriteFoodName: String {
         switch self {
-        case .tiger: return "Thịt tươi"
-        case .monkey: return "Chuối tiêu"
-        case .hippo: return "Dưa hấu mọng"
-        case .sheep: return "Cỏ non xanh"
-        case .lion: return "Đùi thịt nướng"
-        case .elephant: return "Cây mía ngọt"
-        case .panda: return "Tre trúc xanh"
-        case .rabbit: return "Củ cà rốt"
-        case .puppy: return "Cục xương ngon"
-        case .kitten: return "Cá tươi ngon"
+        case .tiger: return "Fresh Meat"
+        case .monkey: return "Sweet Banana"
+        case .hippo: return "Juicy Watermelon"
+        case .sheep: return "Green Grass"
+        case .lion: return "Grilled Steak"
+        case .elephant: return "Sweet Cane"
+        case .panda: return "Green Bamboo"
+        case .rabbit: return "Crispy Carrot"
+        case .puppy: return "Tasty Bone"
+        case .kitten: return "Fresh Fish"
         }
     }
     
     var habitatName: String {
         switch self {
-        case .tiger: return "Rừng Trúc Xanh"
-        case .monkey: return "Vườn Chuối Nhiệt Đới"
-        case .hippo: return "Đầm Nước Mát Lành"
-        case .sheep: return "Đồng Cỏ Thung Lũng"
-        case .lion: return "Đồng Cỏ Xavan"
-        case .elephant: return "Khu Rừng Chuối Rậm"
-        case .panda: return "Rừng Tre Cao Nguyên"
-        case .rabbit: return "Cánh Đồng Hoa Cỏ"
-        case .puppy: return "Nông Trại Vui Vẻ"
-        case .kitten: return "Khu Vườn Nắng Ấm"
+        case .tiger: return "Green Bamboo Forest"
+        case .monkey: return "Tropical Garden"
+        case .hippo: return "Cool Clear River"
+        case .sheep: return "Sunny Green Valley"
+        case .lion: return "Savanna Grassland"
+        case .elephant: return "Lush Rainforest"
+        case .panda: return "Highland Bamboo Forest"
+        case .rabbit: return "Sunny Flower Meadow"
+        case .puppy: return "Happy Pet Farm"
+        case .kitten: return "Warm Sunny Garden"
         }
     }
 }

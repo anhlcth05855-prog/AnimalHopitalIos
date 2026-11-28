@@ -28,11 +28,11 @@ struct NatureReleaseView: View {
             VStack(spacing: 20) {
                 // Celebration Title Banner
                 VStack(spacing: 6) {
-                    Text("🌿 TRỞ VỀ TỰ NHIÊN 🌿")
+                    Text("🌿 RETURN TO NATURE 🌿")
                         .font(.system(size: 24, weight: .black, design: .rounded))
                         .foregroundColor(.green)
                     
-                    Text("\(patient.type.displayName) đã hoàn toàn bình phục và trở về \(patient.type.habitatName)!")
+                    Text("\(patient.type.displayName) is fully recovered and returned to the \(patient.type.habitatName)!")
                         .font(.system(size: 16, weight: .bold, design: .rounded))
                         .foregroundColor(.primary.opacity(0.8))
                         .multilineTextAlignment(.center)
@@ -66,7 +66,7 @@ struct NatureReleaseView: View {
                 // Reward Badge
                 VStack(spacing: 10) {
                     HStack(spacing: 8) {
-                        Text("⭐ +3 Sao Thưởng Bác Sĩ Tí Hon!")
+                        Text("⭐ +3 Star Reward for Little Doctor!")
                             .font(.system(size: 18, weight: .heavy, design: .rounded))
                             .foregroundColor(.orange)
                     }
@@ -78,7 +78,7 @@ struct NatureReleaseView: View {
                     Button(action: {
                         viewModel.releaseAnimalBackToNature(for: patient)
                     }) {
-                        Text("Tiếp Tục Giúp Các Bạn Khác 🏠")
+                        Text("Help Other Animal Friends 🏠")
                             .font(.system(size: 18, weight: .heavy, design: .rounded))
                             .foregroundColor(.white)
                             .padding(.horizontal, 32)
@@ -99,4 +99,3 @@ struct NatureReleaseView: View {
         }
     }
 }
-

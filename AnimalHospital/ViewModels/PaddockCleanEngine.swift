@@ -20,10 +20,10 @@ class PaddockCleanEngine: ObservableObject {
     
     // Dirt items on the paddock ground
     @Published var dirtItems: [PaddockDirtItem] = [
-        PaddockDirtItem(id: 0, emoji: "🍂", name: "Lá khô", xOffset: -140, yOffset: 75),
-        PaddockDirtItem(id: 1, emoji: "💩", name: "Bãi phân", xOffset: -50, yOffset: 90),
-        PaddockDirtItem(id: 2, emoji: "🟤", name: "Bùn đất", xOffset: 60, yOffset: 85),
-        PaddockDirtItem(id: 3, emoji: "🧃", name: "Hộp rác", xOffset: 150, yOffset: 75)
+        PaddockDirtItem(id: 0, emoji: "🍂", name: "Dry leaves", xOffset: -140, yOffset: 75),
+        PaddockDirtItem(id: 1, emoji: "💩", name: "Pet poop", xOffset: -50, yOffset: 90),
+        PaddockDirtItem(id: 2, emoji: "🟤", name: "Mud puddle", xOffset: 60, yOffset: 85),
+        PaddockDirtItem(id: 3, emoji: "🧃", name: "Trash box", xOffset: 150, yOffset: 75)
     ]
     
     // Sponge dragging

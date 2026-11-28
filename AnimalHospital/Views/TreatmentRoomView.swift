@@ -2,7 +2,7 @@
 //  TreatmentRoomView.swift
 //  AnimalHospital
 //
-//  Redesigned to match the reference app (Landscape with Right Medical Shelf)
+//  Redesigned to match the reference app (Landscape with Right Medical Shelf - English UI)
 //
 
 import SwiftUI
@@ -22,12 +22,12 @@ struct TreatmentRoomView: View {
     
     var body: some View {
         ZStack {
-            // Soft pleasant clinic room background (matching reference)
+            // Soft pleasant clinic room background
             Color(hex: "#E0F7FA")
                 .ignoresSafeArea()
             
             VStack(spacing: 6) {
-                // MARK: - Top Navigation Bar (Matching Image 3)
+                // MARK: - Top Navigation Bar
                 HStack(spacing: 12) {
                     // Back Button in soft circular container
                     Button(action: {
@@ -46,15 +46,15 @@ struct TreatmentRoomView: View {
                     }
                     
                     // Patient Clinic Title
-                    Text("Khám Bệnh: \(patient.type.displayName) 🩺")
+                    Text("Checkup: \(patient.type.displayName) 🩺")
                         .font(.system(size: 17, weight: .bold, design: .rounded))
                         .foregroundColor(Color(hex: "#263238"))
                     
                     Spacer()
                     
-                    // Health Progress Capsule (Fixed height, strictly contained)
+                    // Health Progress Capsule
                     HStack(spacing: 8) {
-                        Text("❤️ Sức Khỏe")
+                        Text("❤️ Health")
                             .font(.system(size: 13, weight: .bold, design: .rounded))
                             .foregroundColor(Color(hex: "#E53935"))
                         
@@ -124,14 +124,14 @@ struct TreatmentRoomView: View {
                 
                 // MARK: - Main Clinic Stage: Side-by-Side (Left Bed + Right Tool Shelf)
                 HStack(spacing: 12) {
-                    // LEFT: Clinic Bed Platform (Matching Image 3)
+                    // LEFT: Clinic Bed Platform
                     ZStack(alignment: .topLeading) {
                         // Large White Hospital Bed Card
                         RoundedRectangle(cornerRadius: 24)
                             .fill(Color.white)
                             .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 3)
                         
-                        // Grid Icon in top-left corner of the bed card (Matching Image 3)
+                        // Grid Icon in top-left corner of the bed card
                         Button(action: {
                             viewModel.backToHome()
                         }) {
@@ -182,9 +182,9 @@ struct TreatmentRoomView: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     
-                    // RIGHT: Medical Tool Shelf "Túi Bác Sĩ 🩺" (Matching Image 3)
+                    // RIGHT: Medical Tool Shelf "Doctor Kit 🩺"
                     VStack(spacing: 4) {
-                        Text("Túi Bác Sĩ 🩺")
+                        Text("Doctor Kit 🩺")
                             .font(.system(size: 11, weight: .heavy, design: .rounded))
                             .foregroundColor(Color(hex: "#455A64"))
                             .padding(.top, 6)
@@ -241,7 +241,7 @@ struct TreatmentRoomView: View {
                 )
             }
             
-            // Big Next Arrow Button on 100% cure (Matching video)
+            // Big Next Arrow Button on 100% cure
             if engine.allWoundsResolved {
                 VStack {
                     Spacer()
@@ -249,7 +249,7 @@ struct TreatmentRoomView: View {
                         viewModel.completeTreatment(for: engine.patient)
                     }) {
                         HStack(spacing: 8) {
-                            Text("Bé Đã Khỏi Bệnh! Sang Chuồng Chăm Sóc 🏡")
+                            Text("All Healed! Go to Paddock 🏡")
                             Text("➔")
                         }
                         .font(.system(size: 16, weight: .heavy, design: .rounded))
@@ -265,7 +265,7 @@ struct TreatmentRoomView: View {
                 .zIndex(100)
             }
             
-            // Floating Tool Drag Overlay (Rendered at root ZStack layer, 100% visible, never clipped!)
+            // Floating Tool Drag Overlay
             if let tool = engine.draggingTool {
                 ZStack {
                     Circle()

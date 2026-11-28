@@ -17,12 +17,12 @@ enum ToolType: String, CaseIterable, Identifiable {
     
     var title: String {
         switch self {
-        case .scissors: return "Kéo Cắt Dây"
-        case .tweezers: return "Nhíp Gắp Gai"
-        case .disinfectantSpray: return "Xịt Khử Trùng"
-        case .ointment: return "Kem Thuốc Mỡ"
-        case .bandage: return "Băng Cá Nhân"
-        case .germMagnifier: return "Kính Diệt Khuẩn"
+        case .scissors: return "Safety Scissors"
+        case .tweezers: return "Gentle Tweezers"
+        case .disinfectantSpray: return "Healing Spray"
+        case .ointment: return "Soothing Cream"
+        case .bandage: return "Cute Bandage"
+        case .germMagnifier: return "Germ Cleaner"
         }
     }
     
@@ -39,13 +39,12 @@ enum ToolType: String, CaseIterable, Identifiable {
     
     var hintText: String {
         switch self {
-        case .scissors: return "Kéo kéo tới dây leo để cắt giải thoát bé!"
-        case .tweezers: return "Dùng nhíp chạm vào gai để gắp ra!"
-        case .disinfectantSpray: return "Xịt dung dịch làm sạch vi khuẩn!"
-        case .ointment: return "Bôi thuốc mỡ xoa dịu vết sưng!"
-        case .bandage: return "Dán băng gạc xinh xắn để bảo vệ!"
-        case .germMagnifier: return "Chạm vào vi khuẩn để tiêu diệt chúng!"
+        case .scissors: return "Drag scissors to the vines to cut them free!"
+        case .tweezers: return "Use tweezers to pluck out thorns!"
+        case .disinfectantSpray: return "Spray to wash away germs and clean!"
+        case .ointment: return "Apply soothing cream on the sore spot!"
+        case .bandage: return "Apply a cute bandage to protect the spot!"
+        case .germMagnifier: return "Tap the germs to clean them all!"
         }
     }
 }
-
